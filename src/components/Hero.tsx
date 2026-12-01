@@ -77,9 +77,24 @@ export const Hero: React.FC = () => {
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left 8 Columns */}
         <div className="lg:col-span-8">
-          <h1 className="font-display text-[clamp(40px,5.1vw,82px)] font-bold leading-[0.98] tracking-[-0.03em] text-ink">
-            {showOverlay ? (
-              <span aria-label={siteMeta.hero.finalSentence}>
+          <div className="relative pb-10 sm:pb-12">
+            <h1
+              className={`font-display text-[clamp(40px,5.1vw,82px)] font-bold leading-[0.98] tracking-[-0.03em] text-ink ${
+                showOverlay ? 'opacity-0' : 'opacity-100'
+              }`}
+            >
+              {siteMeta.hero.finalSentence}
+              <span
+                aria-hidden="true"
+                className="ml-1.5 inline-block h-[0.78em] w-[0.08em] translate-y-[0.06em] bg-cobalt"
+              />
+            </h1>
+
+            {showOverlay && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 font-display text-[clamp(40px,5.1vw,82px)] font-bold leading-[0.98] tracking-[-0.03em] text-ink"
+              >
                 <span>{typedPrefix}</span>
                 {typedCorrection && (
                   <span
@@ -91,17 +106,12 @@ export const Hero: React.FC = () => {
                   </span>
                 )}
                 <span>{typedSuffix}</span>
-              </span>
-            ) : (
-              siteMeta.hero.finalSentence
+                <span className="ml-1.5 inline-block h-[0.78em] w-[0.08em] translate-y-[0.06em] bg-cobalt" />
+              </div>
             )}
-            <span
-              aria-hidden="true"
-              className="ml-1.5 inline-block h-[0.78em] w-[0.08em] translate-y-[0.06em] bg-cobalt"
-            />
-          </h1>
+          </div>
 
-          <p className="mt-6 max-w-[60ch] text-[clamp(17px,1.15vw+14px,19px)] leading-relaxed text-slate">
+          <p className="mt-2 max-w-[60ch] text-[clamp(17px,1.15vw+14px,19px)] leading-relaxed text-slate">
             {siteMeta.hero.contextLine}
           </p>
 
