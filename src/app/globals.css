@@ -1,0 +1,75 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/newsreader';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mist: #E9EEF3;
+  --white: #FFFFFF;
+  --ink: #0D1B2A;
+  --slate: #465568;
+  --cobalt: #1D3FD8;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--mist);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--mist);
+  color: var(--ink);
+  font-family: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  font-size: clamp(17px, 1.1vw + 14px, 19px);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, nav, button, .font-display {
+  font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  background: var(--cobalt);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  transition: top 180ms var(--ease-out-expo);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

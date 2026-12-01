@@ -1,0 +1,126 @@
+import { CredentialItem, IndexItem } from './types';
+
+export const indexItems: IndexItem[] = [
+  {
+    id: 'ninzae',
+    name: 'Ninzae',
+    line: 'Engineering learning platform with Exam Gennie PYQ prediction and resume prompts for 200+ companies.',
+    year: '2024–now',
+    status: 'Live',
+    href: 'https://ninzae.in',
+    previewImage: '/images/ninzae_preview.webp',
+    metric: {
+      value: '200+',
+      label: 'Companies covered in tailored Resume Builder prompts',
+      source: 'Resume PDF p.1',
+    },
+  },
+  {
+    id: 'newsletter',
+    name: 'The UmarIqbal Newsletter',
+    line: 'Daily tech, AI and science newsletter powered by Jina AI scraping and NVIDIA NIM drafting.',
+    year: '2026–now',
+    status: 'Live',
+    href: 'https://news.umariqbal.in',
+    previewImage: '/images/newsletter_preview.webp',
+  },
+  {
+    id: 'store',
+    name: 'Umar Iqbal Store',
+    line: 'Web development studio with 50+ client projects delivered and automated Resend PDF receipts.',
+    year: '2025–now',
+    status: 'Live',
+    href: 'https://store.umariqbal.in',
+    previewImage: '/images/store_preview.webp',
+    metric: {
+      value: '50+',
+      label: 'Client web projects delivered',
+      source: 'Resume PDF p.1',
+    },
+  },
+  {
+    id: 'ilpedia',
+    name: 'ILPedia',
+    line: 'Global ionic liquid research platform with custom admin panel, domain AI chatbot and property model.',
+    year: '2024–now',
+    status: 'Live',
+    href: 'https://ilpedia.com',
+  },
+  {
+    id: 'acm-site',
+    name: 'ACM Student Chapter site',
+    line: 'Official university ACM chapter website built and deployed for IILM Greater Noida.',
+    year: '2025',
+    status: 'Live',
+    href: 'https://iilm-gn.acm.org',
+  },
+  {
+    id: 'fake-news',
+    name: 'Fake news detection',
+    line: 'TF-IDF and Logistic Regression classifier achieving 98.63% accuracy across 44,000+ articles.',
+    year: '2024',
+    status: 'Self-published · DOI 10.13140/RG.2.2.25770.27844',
+    href: 'https://www.researchgate.net/publication/387481197',
+    metric: {
+      value: '98.63%',
+      label: 'Classification accuracy across 44,000+ articles',
+      source: 'Resume PDF p.2',
+    },
+  },
+  {
+    id: 'plant-disease',
+    name: 'Plant disease detection',
+    line: 'MobileNetV2 transfer learning across 38 classes (97.6% validation accuracy), led a team of 5.',
+    year: '2025',
+    status: 'Paper in progress',
+    href: 'https://huggingface.co/spaces/UmarIqbal000/Plant-Diease-Detection-Using-Image-Processing-And-Machine-Learning-IILM-University',
+    metric: {
+      value: '97.6%',
+      label: 'Validation accuracy on 54k+ PlantVillage images (38 classes)',
+      source: 'Resume PDF p.2',
+    },
+  },
+];
+
+export const credentialsList: CredentialItem[] = [
+  {
+    title: 'Harvard CS50x, CS50P and CS50AI',
+    issuer: 'HarvardX',
+    detail: 'CS50 certificates in Computer Science, Python Programming, and Artificial Intelligence.',
+    image: '/images/cert-cs50ai.webp',
+    source: 'Resume PDF p.3 & LinkedIn PDF p.5',
+  },
+  {
+    title: '18 Google Cloud skill badges',
+    issuer: 'Google Cloud',
+    detail: 'Compute, Kubernetes, BigQuery, API Gateway, Cloud Vision, and Vertex AI quests.',
+    source: 'Resume PDF p.3 & LinkedIn PDF p.1',
+  },
+  {
+    title: 'Rank 1, Skill Boost Silver League',
+    issuer: 'Google Cloud Skill Boost',
+    detail: '15,320 league points and 17,950 cumulative points.',
+    source: 'Resume PDF p.3',
+  },
+  {
+    title: 'AWS Cloud Foundations',
+    issuer: 'Amazon Web Services',
+    detail: 'Core cloud architecture, compute, storage, and security.',
+    image: '/images/cert-aws.webp',
+    source: 'Resume PDF p.3',
+  },
+  {
+    title: 'Red Hat Python AD141',
+    issuer: 'Red Hat',
+    detail: 'Enterprise Python development certification (AD141-RHA).',
+    image: '/images/cert-redhat.webp',
+    source: 'Resume PDF p.3',
+  },
+  {
+    title: 'Aspire Leaders Program',
+    issuer: 'Aspire Institute',
+    detail: 'One of 5,500 graduates from 25,000+ global applicants (Mar to May 2025).',
+    image: '/images/cert-aspire.webp',
+    source: 'Resume PDF p.1 & LinkedIn PDF p.4',
+  },
+];

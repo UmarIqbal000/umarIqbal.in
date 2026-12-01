@@ -1,0 +1,114 @@
+'use client';
+
+import React, { useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { indexItems } from '@content/index-items';
+import { IndexItem } from '@content/types';
+
+export const IndexSection: React.FC = () => {
+  const [activeItem, setActiveItem] = useState<IndexItem | null>(null);
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 260, damping: 28 });
+  const springY = useSpring(pointerY, { stiffness: 260, damping: 28 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    pointerX.set(e.clientX + 24);
+    pointerY.set(e.clientY - 90);
+  };
+
+  const handleRowFocus = (item: IndexItem, el: HTMLAnchorElement) => {
+    setActiveItem(item);
+    const rect = el.getBoundingClientRect();
+    pointerX.set(Math.min(window.innerWidth - 300, rect.right - 280));
+    pointerY.set(Math.max(80, rect.top - 40));
+  };
+
+  return (
+    <section
+      id="index"
+      className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-36"
+    >
+      <div className="mb-8 flex flex-col gap-2 sm:mb-12">
+        <h2 className="font-display text-[clamp(32px,3.8vw,64px)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
+          Index
+        </h2>
+        <p className="max-w-[60ch] text-[17px] text-slate">
+          Everything else shipped or published, listed once.
+        </p>
+      </div>
+
+      <ul
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => setActiveItem(null)}
+        className="divide-y divide-ink/12 border-y border-ink/12"
+      >
+        {indexItems.map((item) => (
+          <li key={item.id}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onPointerEnter={() => setActiveItem(item)}
+              onFocus={(e) => handleRowFocus(item, e.currentTarget)}
+              onBlur={() => setActiveItem(null)}
+              className="group grid min-h-[64px] grid-cols-1 items-center gap-3 py-4 transition-colors duration-150 hover:bg-white/60 md:grid-cols-12 md:gap-4 md:px-3"
+            >
+              {/* Mobile Thumbnail */}
+              {item.previewImage && (
+                <img
+                  src={item.previewImage}
+                  alt=""
+                  width={120}
+                  height={64}
+                  className="h-14 w-24 rounded-lg border border-ink/10 object-cover md:hidden"
+                />
+              )}
+
+              <div className="md:col-span-3">
+                <span className="inline-flex items-center gap-1.5 font-display text-[19px] font-bold text-ink group-hover:text-cobalt">
+                  <span>{item.name}</span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </div>
+
+              <p className="text-[16px] leading-snug text-slate md:col-span-6">
+                {item.line}
+              </p>
+
+              <div className="flex items-center justify-between gap-3 font-display text-[14px] text-slate md:col-span-3 md:justify-end">
+                <span>{item.year}</span>
+                <span className="text-ink">{item.status}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop floating preview */}
+      {activeItem?.previewImage && (
+        <motion.div
+          aria-hidden="true"
+          style={{ left: springX, top: springY }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.2 }}
+          className="pointer-events-none fixed z-40 hidden w-64 overflow-hidden rounded-2xl border border-ink/15 bg-white shadow-xl md:block"
+        >
+          <img
+            src={activeItem.previewImage}
+            alt=""
+            width={256}
+            height={130}
+            className="h-auto w-full object-cover"
+          />
+        </motion.div>
+      )}
+    </section>
+  );
+};
