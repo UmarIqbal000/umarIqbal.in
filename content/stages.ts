@@ -91,7 +91,7 @@ export const stages: StageData[] = [
     slug: 'carbon',
     name: 'Carbon-aware LLM scheduling',
     sentence: 'A single-author review and simulation study of where and when to run LLM inference to cut carbon without breaking latency targets.',
-    status: 'Manuscript',
+    status: 'Preprint · SSRN',
     facts: [
       {
         value: '-60.7% to -60.8%',
@@ -110,6 +110,7 @@ export const stages: StageData[] = [
       },
     ],
     links: [
+      { label: 'SSRN preprint', href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7715978', external: true },
       { label: 'GitHub repository', href: 'https://github.com/UmarIqbal000/carbon-aware-llm-scheduling', external: true },
       { label: 'Read the case study', href: '/work/carbon' },
     ],

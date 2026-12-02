@@ -217,9 +217,10 @@ export const caseStudies: Record<CaseStudy['slug'], CaseStudy> = {
     slug: 'carbon',
     title: 'Carbon-aware LLM scheduling',
     subtitle: 'Phase-disaggregated inference and serverless keep-alive evaluated under ISO/IEC 21031:2024 SCI.',
-    status: 'Manuscript',
+    status: 'Preprint · SSRN',
     year: '2026',
     links: [
+      { label: 'SSRN preprint', href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7715978', external: true },
       { label: 'GitHub repository', href: 'https://github.com/UmarIqbal000/carbon-aware-llm-scheduling', external: true },
     ],
     facts: [

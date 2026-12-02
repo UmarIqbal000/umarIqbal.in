@@ -1,7 +1,7 @@
 export const siteMeta = {
   name: 'Umar Iqbal',
   url: 'https://www.umariqbal.in',
-  title: 'Umar Iqbal — AI products and research systems',
+  title: 'Umar Iqbal: AI products and research systems',
   description:
     'Data science student, founder, and researcher in Greater Noida building on-device AI tools and empirical ML systems.',
   email: 'umariq.cse@gmail.com',

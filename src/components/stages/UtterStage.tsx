@@ -12,19 +12,19 @@ const SAMPLES: Record<
   { title: string; prefix: string; correction: string; suffix: string }
 > = {
   editor: {
-    title: 'train_eval.py — Editor',
+    title: 'train_eval.py, Editor',
     prefix: '# Run evaluation on ',
     correction: 'the full dataset, no wait, ',
     suffix: 'the held-out hospital split only.',
   },
   chat: {
-    title: 'Team channel — Chat',
+    title: 'Team channel, Chat',
     prefix: 'Pushed the Whisper ',
     correction: 'cloud endpoint, actually ',
     suffix: 'on-device build. Idle RAM stays under 80 MB.',
   },
   notes: {
-    title: 'Lab notebook — Notes',
+    title: 'Lab notebook, Notes',
     prefix: 'Meeting note: ',
     correction: 'schedule GPU cluster, scratch that, ',
     suffix: 'benchmark INT8 quantization on CPU first.',

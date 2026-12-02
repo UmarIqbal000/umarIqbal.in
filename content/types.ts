@@ -24,6 +24,8 @@ export interface IndexItem {
   id: string;
   name: string;
   line: string;
+  doi?: string;
+  doiHref?: string;
   year: string;
   status: string;
   href: string;
@@ -43,8 +45,10 @@ export interface PathItem {
 export interface CredentialItem {
   title: string;
   issuer: string;
+  date?: string;
   detail: string;
   image?: string;
+  verifyHref?: string;
   source: string;
 }
 

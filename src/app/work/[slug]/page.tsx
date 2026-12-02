@@ -53,7 +53,7 @@ export default async function CaseStudyPage({
       <header className="mt-8 border-b border-ink/12 pb-10">
         <div className="flex flex-wrap items-center gap-3 font-display text-[15px] text-slate">
           <span>{study.year}</span>
-          <span>—</span>
+          <span>·</span>
           <span>{study.status}</span>
         </div>
 

@@ -7,7 +7,7 @@ export const pathItems: PathItem[] = [
     role: 'GCI World student',
     org: 'Matsuo-Iwasawa Lab, University of Tokyo (online course)',
     detail:
-      'Selected for the global data science and AI course covering EDA, feature engineering, and predictive modeling across 400+ universities.',
+      'Completed the Global Consumer Intelligence online course hosted by the Matsuo-Iwasawa Lab at the University of Tokyo. Worked through applied exploratory data analysis, feature engineering, and predictive modeling pipelines in Python alongside peers across 400+ universities.',
     source: 'LinkedIn PDF p.1-2',
   },
   {
@@ -16,7 +16,7 @@ export const pathItems: PathItem[] = [
     role: 'Founder',
     org: 'The UmarIqbal Newsletter',
     detail:
-      'Built the React and Firebase newsletter platform with Vercel cron-jobs, Jina AI scraping, NVIDIA NIM drafting, Resend/Brevo dispatch, and Razorpay billing.',
+      'Built and launched a daily AI, tech, and science newsletter platform using React, Firebase, and Vercel cron jobs. Automated content sourcing with Jina AI scraping, drafted summaries with NVIDIA NIM, and wired Resend/Brevo dispatch with Razorpay billing.',
     source: 'Resume PDF p.1 & LinkedIn PDF p.2-3',
   },
   {
@@ -25,8 +25,8 @@ export const pathItems: PathItem[] = [
     role: 'Vice President',
     org: 'ACM Student Chapter, IILM',
     detail:
-      'Built and deployed the chapter website (iilm-gn.acm.org) and lead the core student team running workshops, hackathons, and coding events.',
-    source: 'Resume PDF p.1 & LinkedIn PDF p.3',
+      'Serve as Vice President of the ACM Student Chapter at IILM University, Greater Noida, leading the core student team in running workshops, hackathons, and coding events for 300+ students. Designed, built, and deployed the official chapter website at acmxiilmgn.vercel.app.',
+    source: 'GitHub README & Resume PDF p.1',
   },
   {
     id: 'store-path',
@@ -34,8 +34,8 @@ export const pathItems: PathItem[] = [
     role: 'Founder',
     org: 'Umar Iqbal Store',
     detail:
-      'Delivered 50+ client web projects using React and built an internal dashboard for project tracking, revenue monitoring, and automated PDF receipts.',
-    source: 'Resume PDF p.1 & LinkedIn PDF p.3',
+      'Founded a web development studio delivering custom websites and web applications using React, Next.js, and Tailwind CSS. Built an internal dashboard for project tracking, revenue monitoring, and automated Resend PDF receipts, shipping 50+ client projects.',
+    source: 'GitHub README & Resume PDF p.1',
   },
   {
     id: 'ninzae-path',
@@ -43,7 +43,7 @@ export const pathItems: PathItem[] = [
     role: 'Founder',
     org: 'Ninzae',
     detail:
-      'Engineered an educational web app with Next.js and Firebase featuring Exam Gennie (PYQ prediction), a 200+ company resume builder, and PayPal/Razorpay.',
+      'Engineered an educational platform for engineering students using Next.js, Firebase, and payment integrations with PayPal and Razorpay. Shipped Exam Gennie for previous-year-question prediction alongside a Resume Builder offering tailored prompts for 200+ companies.',
     source: 'Resume PDF p.1 & LinkedIn PDF p.2',
   },
   {
@@ -52,7 +52,7 @@ export const pathItems: PathItem[] = [
     role: 'Full-stack developer and AI model trainer',
     org: 'ILPedia',
     detail:
-      'Built ilpedia.com with React, Next.js, Supabase, Firebase, and GCP, alongside an admin panel, researcher chatbot, and ionic liquid property model.',
+      'Built the ilpedia.com ionic liquid research platform using React, Next.js, Supabase, Firebase, and Google Cloud. Added a custom admin panel, a domain-focused AI chatbot for researchers, and a machine learning property prediction model.',
     source: 'Resume PDF p.1',
   },
   {
@@ -61,8 +61,8 @@ export const pathItems: PathItem[] = [
     role: 'Student coordinator, Internal Smart India Hackathon',
     org: 'IILM University, Greater Noida',
     detail:
-      'Directed logistics, technical infrastructure, mentoring, and faculty evaluation for 1,500+ participating students.',
-    source: 'Resume PDF p.2',
+      'Coordinated the internal Smart India Hackathon at IILM University, Greater Noida, managing logistics, technical infrastructure, and mentor scheduling. Supported faculty evaluation workflows across 1,500+ participating students.',
+    source: 'GitHub README & Resume PDF p.2',
   },
   {
     id: 'outlier',
@@ -70,7 +70,7 @@ export const pathItems: PathItem[] = [
     role: 'Frontend AI chat model refiner',
     org: 'Outlier',
     detail:
-      'Evaluated and refined frontend-facing AI chat model responses for correctness, clarity, and training reliability.',
+      'Reviewed and refined frontend-facing AI chat model outputs against structured rubrics for technical accuracy and clarity. Identified failure modes in code and UI reasoning to improve downstream training reliability.',
     source: 'LinkedIn PDF p.5-6',
   },
   {
@@ -79,8 +79,8 @@ export const pathItems: PathItem[] = [
     role: 'Aspire Leaders Program',
     org: 'Aspire Institute',
     detail:
-      'Completed the leadership curriculum as one of 5,500 graduates selected from 25,000+ global applicants.',
-    source: 'Resume PDF p.1 & LinkedIn PDF p.4',
+      'Completed 40 hours of leadership and communication coursework in the 2025 Aspire Leaders Program founded by Harvard Business School faculty. Graduated in the top 5,500 participants selected from 25,000+ global applicants.',
+    source: 'GitHub README & public/images/cert-aspire.webp',
   },
   {
     id: 'mygov',
@@ -88,7 +88,7 @@ export const pathItems: PathItem[] = [
     role: 'Campus ambassador',
     org: 'MyGov India',
     detail:
-      'Organized campus seminars, quizzes, and civic engagement drives for university students.',
+      'Represented MyGov India on campus, organizing student seminars, policy quizzes, and civic awareness drives. Coordinated student participation and campus outreach across multiple university events.',
     source: 'Resume PDF p.2 & LinkedIn PDF p.4',
   },
   {
@@ -97,7 +97,7 @@ export const pathItems: PathItem[] = [
     role: 'Campus ambassador',
     org: "NSS IIT Delhi (Kaizen '25)",
     detail:
-      "Represented Kaizen '25 across campus networks and led outreach and registration drives.",
+      "Served as campus ambassador for NSS IIT Delhi's Kaizen '25 social festival. Led campus outreach, promoted event tracks, and coordinated student registration drives.",
     source: 'Resume PDF p.2 & LinkedIn PDF p.6',
   },
   {
@@ -106,7 +106,7 @@ export const pathItems: PathItem[] = [
     role: 'Contributor',
     org: 'GirlScript Summer of Code',
     detail:
-      'Shortlisted for GSSoC; contributed code, fixed issues, and refactored features across open-source repositories.',
+      'Selected as a contributor for GirlScript Summer of Code, collaborating with maintainers on open-source web repositories. Resolved bugs, refactored UI components, and shipped reviewed pull requests.',
     source: 'Resume PDF p.1 & LinkedIn PDF p.6-7',
   },
   {
@@ -115,7 +115,7 @@ export const pathItems: PathItem[] = [
     role: 'B.Tech CSE (Data Science and Big Data Analytics)',
     org: 'IILM University, Greater Noida',
     detail:
-      'Undergraduate coursework in data structures, algorithms, machine learning, AI, and big data analytics.',
-    source: 'Resume PDF p.2 & LinkedIn PDF p.7',
+      'Pursuing a B.Tech in Computer Science and Engineering specializing in Data Science and Big Data Analytics at IILM University, Greater Noida. Coursework and lab projects focus on data structures, algorithms, machine learning, and applied AI systems.',
+    source: 'GitHub README & Resume PDF p.2',
   },
 ];

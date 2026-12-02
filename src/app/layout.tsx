@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteMeta.url),
   title: {
     default: siteMeta.title,
-    template: '%s — Umar Iqbal',
+    template: '%s | Umar Iqbal',
   },
   description: siteMeta.description,
   alternates: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'Umar Iqbal — AI products and research systems',
+        alt: 'Umar Iqbal: AI products and research systems',
       },
     ],
   },
