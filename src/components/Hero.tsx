@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
 import { siteMeta } from '@content/site';
 
 const CYCLING_WORDS = ['ordinary', 'everyday', 'modest', 'affordable', 'low-end', '8 GB'] as const;
@@ -44,7 +43,6 @@ export const Hero: React.FC = () => {
   // Slideshow state
   const [slideIdx, setSlideIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [userPaused, setUserPaused] = useState(false);
   const [hoverOrFocusPaused, setHoverOrFocusPaused] = useState(false);
   const preloadedRef = useRef<Set<string>>(new Set());
 
@@ -148,7 +146,7 @@ export const Hero: React.FC = () => {
   }, [nextInfo.next]);
 
   // Auto-advance slideshow
-  const isSlideshowPaused = reducedMotion || tabHidden || userPaused || hoverOrFocusPaused;
+  const isSlideshowPaused = reducedMotion || tabHidden || hoverOrFocusPaused;
 
   useEffect(() => {
     if (isSlideshowPaused) return;
@@ -247,26 +245,10 @@ export const Hero: React.FC = () => {
                 );
               })}
 
-              <button
-                type="button"
-                onClick={() => setUserPaused((p) => !p)}
-                aria-pressed={userPaused}
-                aria-label={userPaused ? 'Play portrait slideshow' : 'Pause portrait slideshow'}
-                className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white/85 text-ink backdrop-blur-sm transition-colors hover:bg-white"
-              >
-                {userPaused ? (
-                  <Play size={15} aria-hidden="true" />
-                ) : (
-                  <Pause size={15} aria-hidden="true" />
-                )}
-              </button>
             </div>
 
-            <div className="mt-2 flex h-6 items-center justify-between px-1 font-display text-[13px] text-slate">
+            <div className="mt-2 flex h-6 items-center px-1 font-display text-[13px] text-slate">
               <span>{activeSlide.isAi ? 'AI-generated portrait' : ''}</span>
-              <span className="tabular-nums text-[12px] text-slate/80">
-                {slideIdx + 1} / {SLIDES.length}
-              </span>
             </div>
           </div>
         </div>
