@@ -12,7 +12,7 @@ export const WorkStages: React.FC = () => {
   const [utter, clipzilla, uncertacat, carbon] = stages;
 
   return (
-    <section id="work" className="mx-auto max-w-[1280px] px-5 pt-4 pb-20 sm:px-8 sm:pb-36">
+    <section id="work" className="mx-auto max-w-[1280px] px-5 pt-4 pb-12 sm:px-8 sm:pb-16">
       <div className="mb-8 sm:mb-10">
         <h2 className="font-display text-[clamp(32px,3.8vw,64px)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
           Selected work

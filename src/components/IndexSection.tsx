@@ -28,7 +28,7 @@ export const IndexSection: React.FC = () => {
   return (
     <section
       id="index"
-      className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-36"
+      className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16"
     >
       <div className="mb-8 flex flex-col gap-2 sm:mb-12">
         <h2 className="font-display text-[clamp(32px,3.8vw,64px)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">

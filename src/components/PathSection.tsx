@@ -11,7 +11,7 @@ export const PathSection: React.FC = () => {
   const visibleItems = showAll ? pathItems : pathItems.slice(0, 6);
 
   return (
-    <section id="path" className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-36">
+    <section id="path" className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
       <div className="mb-8 sm:mb-12">
         <h2 className="font-display text-[clamp(32px,3.8vw,64px)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
           Path

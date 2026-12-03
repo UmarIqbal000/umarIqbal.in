@@ -93,7 +93,7 @@ export const AboutAndContact: React.FC = () => {
   return (
     <>
       {/* About & Credentials */}
-      <section className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-36">
+      <section className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-[clamp(32px,3.8vw,64px)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
