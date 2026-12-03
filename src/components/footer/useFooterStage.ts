@@ -121,8 +121,8 @@ export function useFooterStage(refs: {
       lookX: 0,
       lookY: 0,
       bubbleText: null,
-      nextActionAt: 1400,
-      nextBlinkAt: 1800,
+      nextActionAt: 700,
+      nextBlinkAt: 1500,
       blinkEndAt: 0,
       bubbleEndAt: 0,
     },
@@ -144,8 +144,8 @@ export function useFooterStage(refs: {
       lookX: 0,
       lookY: 0,
       bubbleText: null,
-      nextActionAt: 2300,
-      nextBlinkAt: 2600,
+      nextActionAt: 1200,
+      nextBlinkAt: 2100,
       blinkEndAt: 0,
       bubbleEndAt: 0,
     },
@@ -167,8 +167,8 @@ export function useFooterStage(refs: {
       lookX: 0,
       lookY: 0,
       bubbleText: null,
-      nextActionAt: 3100,
-      nextBlinkAt: 3400,
+      nextActionAt: 1700,
+      nextBlinkAt: 2700,
       blinkEndAt: 0,
       bubbleEndAt: 0,
     },
@@ -190,8 +190,8 @@ export function useFooterStage(refs: {
       lookX: 0,
       lookY: 0,
       bubbleText: null,
-      nextActionAt: 3900,
-      nextBlinkAt: 2200,
+      nextActionAt: 2200,
+      nextBlinkAt: 1800,
       blinkEndAt: 0,
       bubbleEndAt: 0,
     },
@@ -321,7 +321,7 @@ export function useFooterStage(refs: {
 
     const timer = window.setInterval(() => {
       setScriptIdx((prev) => (prev + 1) % HANDOFF_SCRIPT.length);
-    }, 2800);
+    }, 1900);
 
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion, tabHidden, inView]);
@@ -395,7 +395,7 @@ export function useFooterStage(refs: {
         }
 
         // Idle breathing (staggered)
-        c.breathY = Math.sin(now * 0.0032 + i * 1.4) * 1.8;
+        c.breathY = Math.sin(now * 0.0044 + i * 1.4) * 1.8;
 
         const floorY = c.platform === 'card' && b.hasElevatedCard ? b.cardY : b.dividerY;
         const onFloor = Math.abs(c.y - floorY) < 1 && Math.abs(c.vy) < 1;
@@ -429,13 +429,13 @@ export function useFooterStage(refs: {
             c.scaleX = 0.88;
             c.scaleY = 1.14;
           }
-          c.nextActionAt = now + 2400 + i * 550 + Math.random() * 2200;
+          c.nextActionAt = now + 1400 + i * 360 + Math.random() * 1300;
         }
 
         // Horizontal walking
         const dx = c.targetX - c.x;
         if (Math.abs(dx) > 2) {
-          const speed = id === 'runner' ? 85 : 58;
+          const speed = id === 'runner' ? 120 : 84;
           const step = Math.sign(dx) * Math.min(Math.abs(dx), speed * dt);
           c.x += step;
           if (!emailHoveredRef.current) {
