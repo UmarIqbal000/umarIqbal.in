@@ -11,18 +11,28 @@ interface AgentMessage {
   text: string;
 }
 
-const AGENT_STYLES: Record<AgentMessage['agent'], { bg: string; label: string }> = {
-  Antigravity: { bg: 'bg-cobalt text-white', label: 'A' },
-  Claude: { bg: 'bg-ink text-white', label: 'C' },
-  Codex: { bg: 'bg-slate text-white', label: 'X' },
-  Ollama: { bg: 'bg-ink/75 text-white', label: 'O' },
-};
-
 const SCRIPTED_DIALOGUE: AgentMessage[] = [
   { agent: 'Antigravity', text: 'I rebuilt the hero. Can someone check the layout?' },
   { agent: 'Claude', text: 'Checking. The headline no longer jumps.' },
   { agent: 'Codex', text: 'Tests pass on mobile.' },
   { agent: 'Ollama', text: 'Running locally, on ordinary hardware.' },
+];
+
+const AGENT_META: Record<
+  AgentMessage['agent'],
+  { bg: string; ring: string; icon?: string; glyph?: string }
+> = {
+  Antigravity: { bg: 'bg-cobalt text-white', ring: 'ring-cobalt/35', glyph: 'AG' },
+  Claude: { bg: 'bg-ink text-white', ring: 'ring-ink/30', icon: '/icons/tools/claude.svg' },
+  Codex: { bg: 'bg-slate text-white', ring: 'ring-slate/35', glyph: '>_'},
+  Ollama: { bg: 'bg-ink/85 text-white', ring: 'ring-ink/25', icon: '/icons/tools/ollama.svg' },
+};
+
+const ABOUT_HIGHLIGHTS = [
+  { value: '50+', label: 'Client web projects delivered through Umar Iqbal Store' },
+  { value: '3,510', label: 'SimPy carbon-aware LLM scheduling simulation runs' },
+  { value: '5,179', label: 'Curated retinal fundus scans in UncertaCat' },
+  { value: '18', label: 'Google Cloud skill badges earned' },
 ];
 
 const ISSUER_ORDER = [
@@ -40,23 +50,13 @@ const AgentChatDemo: React.FC = () => {
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
-  const [stepCount, setStepCount] = useState(1);
-  const [typingAgent, setTypingAgent] = useState<AgentMessage['agent'] | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
-    if (mq.matches) {
-      setStepCount(SCRIPTED_DIALOGUE.length);
-      setTypingAgent(null);
-    }
-    const onMq = (e: MediaQueryListEvent) => {
-      setReducedMotion(e.matches);
-      if (e.matches) {
-        setStepCount(SCRIPTED_DIALOGUE.length);
-        setTypingAgent(null);
-      }
-    };
+    const onMq = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', onMq);
 
     const onVis = () => setTabHidden(document.visibilityState === 'hidden');
@@ -84,28 +84,24 @@ const AgentChatDemo: React.FC = () => {
   useEffect(() => {
     if (reducedMotion || tabHidden || paused || !inView) return;
 
-    let timer: number | undefined;
-    if (typingAgent === null) {
-      const nextIdx = stepCount % SCRIPTED_DIALOGUE.length;
-      timer = window.setTimeout(() => {
-        if (stepCount >= SCRIPTED_DIALOGUE.length) {
-          setStepCount(0);
+    const timer = window.setTimeout(
+      () => {
+        if (!isTyping) {
+          setIsTyping(true);
+        } else {
+          setIsTyping(false);
+          setActiveIdx((prev) => (prev + 1) % SCRIPTED_DIALOGUE.length);
         }
-        setTypingAgent(SCRIPTED_DIALOGUE[nextIdx].agent);
-      }, stepCount >= SCRIPTED_DIALOGUE.length ? 3200 : 1200);
-    } else {
-      timer = window.setTimeout(() => {
-        setTypingAgent(null);
-        setStepCount((prev) => (prev >= SCRIPTED_DIALOGUE.length ? 1 : prev + 1));
-      }, 950);
-    }
+      },
+      isTyping ? 750 : 2600
+    );
 
-    return () => {
-      if (timer) window.clearTimeout(timer);
-    };
-  }, [reducedMotion, tabHidden, paused, inView, stepCount, typingAgent]);
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion, tabHidden, paused, inView, isTyping, activeIdx]);
 
-  const visibleMessages = SCRIPTED_DIALOGUE.slice(0, stepCount);
+  const currentMsg = SCRIPTED_DIALOGUE[activeIdx];
+  const nextAgent = SCRIPTED_DIALOGUE[(activeIdx + 1) % SCRIPTED_DIALOGUE.length].agent;
+  const speakingAgent = isTyping ? nextAgent : currentMsg.agent;
 
   return (
     <div
@@ -134,45 +130,85 @@ const AgentChatDemo: React.FC = () => {
         </button>
       </div>
 
-      <div className="mt-3 flex h-[228px] flex-col justify-start gap-2.5 overflow-hidden">
-        {visibleMessages.map((msg) => {
-          const style = AGENT_STYLES[msg.agent];
-          return (
-            <div key={msg.agent} className="flex items-start gap-2.5">
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-bold ${style.bg}`}
-              >
-                {style.label}
+      {/* Speech Bubble */}
+      <div className="mt-4 flex min-h-[72px] items-center justify-center">
+        <div
+          aria-live="polite"
+          className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-center shadow-sm transition-all duration-300"
+        >
+          {isTyping ? (
+            <div className="inline-flex items-center justify-center gap-1.5 font-display text-[13px] text-slate">
+              <span className="font-semibold text-ink">{nextAgent}</span>
+              <span className="inline-flex gap-1" aria-label="typing">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cobalt" />
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cobalt [animation-delay:150ms]" />
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cobalt [animation-delay:300ms]" />
               </span>
-              <div className="rounded-2xl border border-ink/10 bg-white px-3 py-2 text-[13px] leading-snug text-ink">
-                <span className="mr-1.5 font-display font-semibold text-ink">
-                  {msg.agent}:
-                </span>
-                <span className="text-slate">{msg.text}</span>
+            </div>
+          ) : (
+            <p className="text-[14px] leading-snug text-ink">
+              <span className="mr-1.5 font-display font-bold text-cobalt">
+                {currentMsg.agent}:
+              </span>
+              <span className="text-slate">{currentMsg.text}</span>
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Moving & Talking Agent Logos */}
+      <div className="mt-5 grid grid-cols-4 gap-2 pt-1">
+        {SCRIPTED_DIALOGUE.map((item, i) => {
+          const meta = AGENT_META[item.agent];
+          const isSpeaking = speakingAgent === item.agent;
+          const floatDelay = `${i * 0.45}s`;
+          return (
+            <div
+              key={item.agent}
+              className="flex flex-col items-center gap-2 text-center"
+            >
+              <div
+                style={
+                  reducedMotion || paused || tabHidden || !inView
+                    ? undefined
+                    : { animationDelay: floatDelay }
+                }
+                className={`relative flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300 ${
+                  meta.bg
+                } ${
+                  isSpeaking
+                    ? `-translate-y-1.5 scale-110 ring-4 ${meta.ring}`
+                    : 'opacity-70'
+                } ${
+                  !reducedMotion && !paused && !tabHidden && inView
+                    ? 'animate-agent-float'
+                    : ''
+                }`}
+              >
+                {meta.icon ? (
+                  <img
+                    src={meta.icon}
+                    alt=""
+                    width={22}
+                    height={22}
+                    className="h-5 w-5 brightness-0 invert"
+                  />
+                ) : (
+                  <span className="font-display text-[13px] font-bold tracking-tight">
+                    {meta.glyph}
+                  </span>
+                )}
               </div>
+              <span
+                className={`font-display text-[12px] transition-colors ${
+                  isSpeaking ? 'font-bold text-ink' : 'font-medium text-slate'
+                }`}
+              >
+                {item.agent}
+              </span>
             </div>
           );
         })}
-
-        {typingAgent && (
-          <div className="flex items-center gap-2.5" aria-live="polite">
-            <span
-              aria-hidden="true"
-              className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-bold ${AGENT_STYLES[typingAgent].bg}`}
-            >
-              {AGENT_STYLES[typingAgent].label}
-            </span>
-            <div className="inline-flex items-center gap-1 rounded-2xl border border-ink/10 bg-white px-3 py-2 text-[12px] text-slate">
-              <span className="font-display font-medium text-ink">{typingAgent}</span>
-              <span className="inline-flex gap-1 pl-1" aria-label="typing">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate/60" />
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate/60 [animation-delay:150ms]" />
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate/60 [animation-delay:300ms]" />
-              </span>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
@@ -260,7 +296,7 @@ export const AboutAndContact: React.FC = () => {
     <>
       {/* About & Credentials */}
       <section className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-36">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-[clamp(32px,3.8vw,64px)] font-bold leading-[1.02] tracking-[-0.02em] text-ink">
               About
@@ -279,6 +315,32 @@ export const AboutAndContact: React.FC = () => {
               <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-slate">
                 {siteMeta.toolsNarrative}
               </p>
+            </div>
+
+            {/* Education & By the numbers to balance left/right columns */}
+            <div className="mt-8 border-t border-ink/12 pt-6">
+              <h3 className="font-display text-[20px] font-bold text-ink">
+                Education and numbers
+              </h3>
+              <p className="mt-1.5 text-[16px] text-slate">
+                {siteMeta.university}: {siteMeta.degree}.
+              </p>
+
+              <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {ABOUT_HIGHLIGHTS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-ink/10 bg-white p-4"
+                  >
+                    <dt className="font-display text-[26px] font-bold leading-tight text-ink">
+                      {stat.value}
+                    </dt>
+                    <dd className="mt-1 text-[14px] leading-snug text-slate">
+                      {stat.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 

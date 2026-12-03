@@ -40,15 +40,15 @@ const TOOLS: ToolItem[] = [
 ];
 
 const ToolBadge: React.FC<{ item: ToolItem }> = ({ item }) => (
-  <span className="inline-flex shrink-0 items-center gap-2 px-4 py-2 font-display text-[14px] font-medium text-slate/85">
+  <span className="inline-flex shrink-0 items-center gap-3.5 px-6 py-3 font-display text-[17px] font-semibold tracking-tight text-slate/90">
     {item.icon && (
       <img
         src={item.icon}
         alt=""
-        width={16}
-        height={16}
+        width={32}
+        height={32}
         loading="lazy"
-        className="h-4 w-4 shrink-0 opacity-75"
+        className="h-8 w-8 shrink-0 opacity-80"
       />
     )}
     <span className="whitespace-nowrap">{item.name}</span>
@@ -77,11 +77,11 @@ export const ToolMarquee: React.FC = () => {
   return (
     <section
       aria-label="Tools and technologies"
-      className="mx-auto max-w-[1280px] px-5 pb-8 sm:px-8 sm:pb-10"
+      className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-12"
     >
-      <div className="pointer-events-none select-none overflow-hidden border-y border-ink/10 py-2">
+      <div className="pointer-events-none select-none overflow-hidden border-y border-ink/10 py-3">
         {reducedMotion ? (
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
             {TOOLS.map((tool) => (
               <ToolBadge key={tool.name} item={tool} />
             ))}

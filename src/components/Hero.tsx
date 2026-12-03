@@ -247,9 +247,7 @@ export const Hero: React.FC = () => {
 
             </div>
 
-            <div className="mt-2 flex h-6 items-center px-1 font-display text-[13px] text-slate">
-              <span>{activeSlide.isAi ? 'AI-generated portrait' : ''}</span>
-            </div>
+            <div className="mt-2 h-6" />
           </div>
         </div>
       </div>
