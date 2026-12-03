@@ -58,10 +58,9 @@ function clamp(v: number, min: number, max: number): number {
 export function useFooterStage(refs: {
   footerRef: React.RefObject<HTMLElement | null>;
   dividerRef: React.RefObject<HTMLDivElement | null>;
-  cardRef: React.RefObject<HTMLDivElement | null>;
   emailBtnRef: React.RefObject<HTMLAnchorElement | null>;
 }) {
-  const { footerRef, dividerRef, cardRef, emailBtnRef } = refs;
+  const { footerRef, dividerRef, emailBtnRef } = refs;
 
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -205,13 +204,11 @@ export function useFooterStage(refs: {
   const measureBounds = useCallback((resetPositions = false) => {
     const footer = footerRef.current;
     const divider = dividerRef.current;
-    const card = cardRef.current;
     const emailBtn = emailBtnRef.current;
     if (!footer || !divider) return;
 
     const fr = footer.getBoundingClientRect();
     const dr = divider.getBoundingClientRect();
-    const cr = card?.getBoundingClientRect();
     const er = emailBtn?.getBoundingClientRect();
 
     const mobile = window.innerWidth < 640;
@@ -222,10 +219,10 @@ export function useFooterStage(refs: {
     const dividerMinX = clamp(dr.left - fr.left + 8, 8, fr.width - charSize - 8);
     const dividerMaxX = clamp(dr.right - fr.left - charSize - 8, dividerMinX + 40, fr.width - charSize - 8);
 
-    const hasElevatedCard = Boolean(cr && window.innerWidth >= 1024);
-    const cardY = cr ? cr.top - fr.top : dividerY;
-    const cardMinX = cr ? clamp(cr.left - fr.left + 16, 16, fr.width - charSize - 16) : dividerMinX;
-    const cardMaxX = cr ? clamp(cr.right - fr.left - charSize - 16, cardMinX + 40, fr.width - charSize - 16) : dividerMaxX;
+    const hasElevatedCard = false;
+    const cardY = dividerY;
+    const cardMinX = dividerMinX;
+    const cardMaxX = dividerMaxX;
 
     boundsRef.current = {
       footerLeft: fr.left,
@@ -270,7 +267,7 @@ export function useFooterStage(refs: {
         }
       });
     }
-  }, [footerRef, dividerRef, cardRef, emailBtnRef]);
+  }, [footerRef, dividerRef, emailBtnRef]);
 
   // Media query, visibility, intersection, resize
   useEffect(() => {
