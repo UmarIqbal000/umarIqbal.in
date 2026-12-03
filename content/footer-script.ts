@@ -6,10 +6,10 @@ export interface DialogueLine {
 }
 
 export const CHARACTER_NAMES: Record<CharacterId, string> = {
-  planner: 'Planner',
-  coder: 'Coder',
-  tester: 'Tester',
-  runner: 'Runner',
+  planner: 'Claude',
+  coder: 'Codex',
+  tester: 'Hermes',
+  runner: 'Ollama',
 };
 
 export const HANDOFF_SCRIPT: DialogueLine[] = [
