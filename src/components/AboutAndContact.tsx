@@ -7,11 +7,23 @@ import { siteMeta } from '@content/site';
 import { CredentialItem } from '@content/types';
 import { InteractiveFooter } from './footer/InteractiveFooter';
 
-const ABOUT_HIGHLIGHTS = [
-  { value: '50+', label: 'Client web projects delivered through Umar Iqbal Store' },
-  { value: '3,510', label: 'SimPy carbon-aware LLM scheduling simulation runs' },
-  { value: '5,179', label: 'Curated retinal fundus scans in UncertaCat' },
-  { value: '18', label: 'Google Cloud skill badges earned' },
+const WORK_PRINCIPLES = [
+  {
+    title: 'Measure first',
+    detail: 'Every model ships with its baseline, dataset split, and failure mode visible on screen.',
+  },
+  {
+    title: 'Local by default',
+    detail: 'Prefer on-device inference (Whisper, Ollama, int8 CTranslate2) over unnecessary cloud round trips.',
+  },
+  {
+    title: 'End-to-end delivery',
+    detail: 'Pair the training notebook with the desktop app, API, or web interface needed to actually use it.',
+  },
+  {
+    title: 'Currently',
+    detail: 'B.Tech CSE (Data Science and Big Data Analytics) at IILM University, open to applied ML research and engineering roles.',
+  },
 ];
 
 const ISSUER_ORDER = [
@@ -115,26 +127,22 @@ export const AboutAndContact: React.FC = () => {
               </p>
             </div>
 
-            {/* Education & By the numbers to balance left/right columns */}
+            {/* How I work */}
             <div className="mt-8 border-t border-ink/12 pt-6">
               <h3 className="font-display text-[20px] font-bold text-ink">
-                Education and numbers
+                How I work
               </h3>
-              <p className="mt-1.5 text-[16px] text-slate">
-                {siteMeta.university}: {siteMeta.degree}.
-              </p>
-
-              <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {ABOUT_HIGHLIGHTS.map((stat) => (
+              <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+                {WORK_PRINCIPLES.map((item) => (
                   <div
-                    key={stat.label}
-                    className="rounded-2xl border border-ink/10 bg-white p-4"
+                    key={item.title}
+                    className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12 sm:gap-4"
                   >
-                    <dt className="font-display text-[26px] font-bold leading-tight text-ink">
-                      {stat.value}
+                    <dt className="font-display text-[15px] font-semibold text-ink sm:col-span-4">
+                      {item.title}
                     </dt>
-                    <dd className="mt-1 text-[14px] leading-snug text-slate">
-                      {stat.label}
+                    <dd className="text-[15px] leading-relaxed text-slate sm:col-span-8">
+                      {item.detail}
                     </dd>
                   </div>
                 ))}
