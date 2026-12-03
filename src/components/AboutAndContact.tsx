@@ -1,32 +1,11 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Pause, Play, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { credentialsList } from '@content/index-items';
 import { siteMeta } from '@content/site';
 import { CredentialItem } from '@content/types';
-
-interface AgentMessage {
-  agent: 'Antigravity' | 'Claude' | 'Codex' | 'Ollama';
-  text: string;
-}
-
-const SCRIPTED_DIALOGUE: AgentMessage[] = [
-  { agent: 'Antigravity', text: 'I rebuilt the hero. Can someone check the layout?' },
-  { agent: 'Claude', text: 'Checking. The headline no longer jumps.' },
-  { agent: 'Codex', text: 'Tests pass on mobile.' },
-  { agent: 'Ollama', text: 'Running locally, on ordinary hardware.' },
-];
-
-const AGENT_META: Record<
-  AgentMessage['agent'],
-  { bg: string; ring: string; icon?: string; glyph?: string }
-> = {
-  Antigravity: { bg: 'bg-cobalt text-white', ring: 'ring-cobalt/35', glyph: 'AG' },
-  Claude: { bg: 'bg-ink text-white', ring: 'ring-ink/30', icon: '/icons/tools/claude.svg' },
-  Codex: { bg: 'bg-slate text-white', ring: 'ring-slate/35', glyph: '>_'},
-  Ollama: { bg: 'bg-ink/85 text-white', ring: 'ring-ink/25', icon: '/icons/tools/ollama.svg' },
-};
+import { InteractiveFooter } from './footer/InteractiveFooter';
 
 const ABOUT_HIGHLIGHTS = [
   { value: '50+', label: 'Client web projects delivered through Umar Iqbal Store' },
@@ -44,180 +23,9 @@ const ISSUER_ORDER = [
   'Aspire Institute',
 ];
 
-const AgentChatDemo: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [tabHidden, setTabHidden] = useState(false);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [isTyping, setIsTyping] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const onMq = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onMq);
-
-    const onVis = () => setTabHidden(document.visibilityState === 'hidden');
-    document.addEventListener('visibilitychange', onVis);
-
-    return () => {
-      mq.removeEventListener('change', onMq);
-      document.removeEventListener('visibilitychange', onVis);
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setInView(entries.some((entry) => entry.isIntersecting));
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion || tabHidden || paused || !inView) return;
-
-    const timer = window.setTimeout(
-      () => {
-        if (!isTyping) {
-          setIsTyping(true);
-        } else {
-          setIsTyping(false);
-          setActiveIdx((prev) => (prev + 1) % SCRIPTED_DIALOGUE.length);
-        }
-      },
-      isTyping ? 750 : 2600
-    );
-
-    return () => window.clearTimeout(timer);
-  }, [reducedMotion, tabHidden, paused, inView, isTyping, activeIdx]);
-
-  const currentMsg = SCRIPTED_DIALOGUE[activeIdx];
-  const nextAgent = SCRIPTED_DIALOGUE[(activeIdx + 1) % SCRIPTED_DIALOGUE.length].agent;
-  const speakingAgent = isTyping ? nextAgent : currentMsg.agent;
-
-  return (
-    <div
-      ref={containerRef}
-      aria-label="Agent collaboration demo"
-      className="rounded-[20px] border border-ink/12 bg-mist/60 p-4 sm:p-5"
-    >
-      <div className="flex items-center justify-between border-b border-ink/10 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="font-display text-[13px] font-semibold text-ink">
-            Local agent handoff
-          </span>
-          <span className="rounded-full border border-ink/15 bg-white px-2.5 py-0.5 font-display text-[11px] font-medium text-slate">
-            Scripted demo
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          aria-label={paused ? 'Play agent demo' : 'Pause agent demo'}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-colors hover:border-ink/35"
-        >
-          {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
-        </button>
-      </div>
-
-      {/* Speech Bubble */}
-      <div className="mt-4 flex min-h-[72px] items-center justify-center">
-        <div
-          aria-live="polite"
-          className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-center shadow-sm transition-all duration-300"
-        >
-          {isTyping ? (
-            <div className="inline-flex items-center justify-center gap-1.5 font-display text-[13px] text-slate">
-              <span className="font-semibold text-ink">{nextAgent}</span>
-              <span className="inline-flex gap-1" aria-label="typing">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cobalt" />
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cobalt [animation-delay:150ms]" />
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cobalt [animation-delay:300ms]" />
-              </span>
-            </div>
-          ) : (
-            <p className="text-[14px] leading-snug text-ink">
-              <span className="mr-1.5 font-display font-bold text-cobalt">
-                {currentMsg.agent}:
-              </span>
-              <span className="text-slate">{currentMsg.text}</span>
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Moving & Talking Agent Logos */}
-      <div className="mt-5 grid grid-cols-4 gap-2 pt-1">
-        {SCRIPTED_DIALOGUE.map((item, i) => {
-          const meta = AGENT_META[item.agent];
-          const isSpeaking = speakingAgent === item.agent;
-          const floatDelay = `${i * 0.45}s`;
-          return (
-            <div
-              key={item.agent}
-              className="flex flex-col items-center gap-2 text-center"
-            >
-              <div
-                style={
-                  reducedMotion || paused || tabHidden || !inView
-                    ? undefined
-                    : { animationDelay: floatDelay }
-                }
-                className={`relative flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-300 ${
-                  meta.bg
-                } ${
-                  isSpeaking
-                    ? `-translate-y-1.5 scale-110 ring-4 ${meta.ring}`
-                    : 'opacity-70'
-                } ${
-                  !reducedMotion && !paused && !tabHidden && inView
-                    ? 'animate-agent-float'
-                    : ''
-                }`}
-              >
-                {meta.icon ? (
-                  <img
-                    src={meta.icon}
-                    alt=""
-                    width={22}
-                    height={22}
-                    className="h-5 w-5 brightness-0 invert"
-                  />
-                ) : (
-                  <span className="font-display text-[13px] font-bold tracking-tight">
-                    {meta.glyph}
-                  </span>
-                )}
-              </div>
-              <span
-                className={`font-display text-[12px] transition-colors ${
-                  isSpeaking ? 'font-bold text-ink' : 'font-medium text-slate'
-                }`}
-              >
-                {item.agent}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
 export const AboutAndContact: React.FC = () => {
   const [certModalOpen, setCertModalOpen] = useState(false);
   const [zoomedCert, setZoomedCert] = useState<CredentialItem | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const openModalBtnRef = useRef<HTMLButtonElement>(null);
   const closeModalBtnRef = useRef<HTMLButtonElement>(null);
@@ -280,16 +88,6 @@ export const AboutAndContact: React.FC = () => {
     setZoomedCert(null);
     setCertModalOpen(false);
     openModalBtnRef.current?.focus();
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(siteMeta.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
-    } catch {
-      window.location.href = `mailto:${siteMeta.email}`;
-    }
   };
 
   return (
@@ -379,70 +177,7 @@ export const AboutAndContact: React.FC = () => {
       </section>
 
       {/* Contact Footer */}
-      <footer
-        id="contact"
-        className="border-t border-ink/12 bg-white py-14 sm:py-28"
-      >
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h2 className="max-w-[18ch] font-display text-[clamp(32px,4.5vw,64px)] font-bold leading-[1.02] tracking-[-0.025em] text-ink">
-                {siteMeta.contactHeading}
-              </h2>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${siteMeta.email}`}
-                  className="inline-flex min-h-[48px] items-center rounded-full bg-cobalt px-7 font-display text-[15px] font-semibold text-white transition-opacity hover:opacity-95"
-                >
-                  Email me
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink/20 bg-white px-6 font-display text-[15px] font-semibold text-ink transition-colors hover:border-ink/40"
-                >
-                  {copied ? (
-                    <>
-                      <Check size={16} aria-hidden="true" className="text-cobalt" />
-                      <span>Email copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={16} aria-hidden="true" />
-                      <span>Copy email</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-8">
-                {siteMeta.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1 font-display text-[15px] font-medium text-ink hover:text-cobalt"
-                  >
-                    <span>{s.label}</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-
-              <p className="mt-6 text-[14px] text-slate">
-                {siteMeta.name}, {siteMeta.degree}
-              </p>
-            </div>
-
-            <div className="lg:col-span-5">
-              <AgentChatDemo />
-            </div>
-          </div>
-        </div>
-      </footer>
+      <InteractiveFooter />
 
       {/* On-demand Certificates Modal */}
       {certModalOpen && (
