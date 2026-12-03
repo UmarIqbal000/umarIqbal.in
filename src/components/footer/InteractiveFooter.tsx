@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Pause, Play } from 'lucide-react';
-import { CHARACTER_NAMES, CharacterId } from '@content/footer-script';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { CharacterId } from '@content/footer-script';
 import { siteMeta } from '@content/site';
 import { PixelCharacterSvg } from './PixelCharacters';
 import { useFooterStage } from './useFooterStage';
@@ -18,18 +18,13 @@ export const InteractiveFooter: React.FC = () => {
 
   const {
     snapshot,
-    paused,
-    setPaused,
     reducedMotion,
     isMobile,
     charSize,
     activeSpeakerId,
     activeScriptText,
-    triggerJumpAndLine,
     triggerCelebration,
     setEmailHover,
-    setCharacterHover,
-    handlePointerDown,
   } = useFooterStage({ footerRef, dividerRef, emailBtnRef });
 
   const handleCopyEmail = async () => {
@@ -90,32 +85,20 @@ export const InteractiveFooter: React.FC = () => {
           {/* Extra top margin reserves room above the divider line for characters */}
           <div
             ref={dividerRef}
-            className="relative z-20 mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-8 sm:mt-24"
+            className="relative z-20 mt-20 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-8 sm:mt-24"
           >
-            <div className="flex flex-wrap items-center gap-4">
-              {siteMeta.socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1 font-display text-[15px] font-medium text-ink hover:text-cobalt"
-                >
-                  <span>{s.label}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={paused}
-              aria-label={paused ? 'Play footer characters' : 'Pause footer characters'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-colors hover:border-ink/35"
-            >
-              {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-            </button>
+            {siteMeta.socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1 font-display text-[15px] font-medium text-ink hover:text-cobalt"
+              >
+                <span>{s.label}</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            ))}
           </div>
 
           <p className="relative z-20 mt-6 text-[14px] text-slate">
@@ -124,10 +107,10 @@ export const InteractiveFooter: React.FC = () => {
         </div>
       </div>
 
-      {/* Interactive Pixel Character Stage (never blocks clicks on links/buttons) */}
+      {/* Decorative Pixel Character Stage (unclickable) */}
       <div
-        aria-label="Interactive pixel characters"
-        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 overflow-hidden select-none"
       >
         {CHARACTER_ORDER.map((id) => {
           const c = snapshot[id];
@@ -146,34 +129,18 @@ export const InteractiveFooter: React.FC = () => {
               }}
               className="pointer-events-none absolute top-0 left-0"
             >
-              {/* Speech bubble (not announced to screen readers) */}
               {bubble && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-ink/15 bg-white px-2.5 py-1 font-display text-[11px] font-semibold text-ink shadow-sm"
-                >
+                <div className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-ink/15 bg-white px-2.5 py-1 font-display text-[11px] font-semibold text-ink shadow-sm">
                   {bubble}
                 </div>
               )}
 
-              <button
-                type="button"
-                aria-label={`${CHARACTER_NAMES[id]} pixel character. Press Enter to jump.`}
-                onPointerDown={(e) => handlePointerDown(id, e)}
-                onMouseEnter={() => setCharacterHover(id, true)}
-                onMouseLeave={() => setCharacterHover(id, false)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    triggerJumpAndLine(id);
-                  }
-                }}
+              <div
                 style={{
                   transform: `scale(${c.scaleX}, ${c.scaleY})`,
                   transformOrigin: 'bottom center',
-                  touchAction: 'pan-y',
                 }}
-                className="pointer-events-auto block cursor-grab rounded-xl p-0.5 transition-opacity focus-visible:outline-2 focus-visible:outline-cobalt active:cursor-grabbing"
+                className="pointer-events-none p-0.5"
               >
                 <PixelCharacterSvg
                   id={id}
@@ -184,7 +151,7 @@ export const InteractiveFooter: React.FC = () => {
                   facing={c.facing}
                   compact={isMobile}
                 />
-              </button>
+              </div>
             </div>
           );
         })}
