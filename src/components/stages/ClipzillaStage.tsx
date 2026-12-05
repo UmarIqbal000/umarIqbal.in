@@ -138,6 +138,7 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                     }
                   }}
                   onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture(e.pointerId);
                     setMode('manual');
                     setDragging(true);
                     updateManualFromPointer(e.clientX);
@@ -145,9 +146,19 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                   onPointerMove={(e) => {
                     if (dragging) updateManualFromPointer(e.clientX);
                   }}
-                  onPointerUp={() => setDragging(false)}
-                  onPointerLeave={() => setDragging(false)}
-                  className="relative aspect-video w-full cursor-ew-resize select-none overflow-hidden rounded-2xl border border-clipInk/20 bg-clipInk"
+                  onPointerUp={(e) => {
+                    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                      e.currentTarget.releasePointerCapture(e.pointerId);
+                    }
+                    setDragging(false);
+                  }}
+                  onPointerCancel={(e) => {
+                    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                      e.currentTarget.releasePointerCapture(e.pointerId);
+                    }
+                    setDragging(false);
+                  }}
+                  className="relative aspect-video w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-2xl border border-clipInk/20 bg-clipInk"
                 >
                   {/* Original 16:9 Studio Scene with Drawn Speaker Figure */}
                   <svg
@@ -190,13 +201,13 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                       9:16
                     </div>
 
-                    {/* Word-highlighted captions inside crop */}
-                    <div className="absolute inset-x-2 bottom-3 rounded-lg bg-clipInk/90 px-2 py-1.5 text-center font-display text-[14px] leading-snug text-clipPaper">
+                    {/* Word-highlighted captions inside crop (sm and up) */}
+                    <div className="absolute inset-x-2 bottom-3 hidden rounded-lg bg-clipInk/90 px-2 py-1.5 text-center font-display text-[14px] leading-snug text-clipPaper sm:block">
                       {CAPTION_WORDS.map((word, idx) => (
                         <span
                           key={word}
                           className={`mx-0.5 inline-block transition-colors ${
-                            idx === wordIdx ? 'font-bold text-clipRust' : 'text-clipPaper/80'
+                            idx === wordIdx ? 'font-bold text-[#DA6C45]' : 'text-clipPaper/80'
                           }`}
                         >
                           {word}
@@ -204,6 +215,20 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                       ))}
                     </div>
                   </div>
+                </div>
+
+                {/* Mobile caption strip under the canvas so speaker & 9:16 stay visible */}
+                <div className="mt-2.5 rounded-xl bg-clipInk px-3 py-2 text-center font-display text-[14px] leading-snug text-clipPaper sm:hidden">
+                  {CAPTION_WORDS.map((word, idx) => (
+                    <span
+                      key={word}
+                      className={`mx-0.5 inline-block transition-colors ${
+                        idx === wordIdx ? 'font-bold text-[#DA6C45]' : 'text-clipPaper/80'
+                      }`}
+                    >
+                      {word}
+                    </span>
+                  ))}
                 </div>
 
                 <p className="mt-3 text-[14px] text-clipInk/80">

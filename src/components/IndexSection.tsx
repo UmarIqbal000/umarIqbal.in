@@ -18,11 +18,35 @@ export const IndexSection: React.FC = () => {
     pointerY.set(e.clientY - 90);
   };
 
-  const handleRowFocus = (item: IndexItem, el: HTMLAnchorElement) => {
+  const handlePointerEnter = (item: IndexItem, e: React.PointerEvent<HTMLLIElement>) => {
+    const x = e.clientX + 24;
+    const y = e.clientY - 90;
+    if (!activeItem) {
+      pointerX.jump(x);
+      pointerY.jump(y);
+      springX.jump(x);
+      springY.jump(y);
+    } else {
+      pointerX.set(x);
+      pointerY.set(y);
+    }
     setActiveItem(item);
+  };
+
+  const handleRowFocus = (item: IndexItem, el: HTMLAnchorElement) => {
     const rect = el.getBoundingClientRect();
-    pointerX.set(Math.min(window.innerWidth - 300, rect.right - 280));
-    pointerY.set(Math.max(80, rect.top - 40));
+    const x = Math.min(window.innerWidth - 300, rect.right - 280);
+    const y = Math.max(80, rect.top - 40);
+    if (!activeItem) {
+      pointerX.jump(x);
+      pointerY.jump(y);
+      springX.jump(x);
+      springY.jump(y);
+    } else {
+      pointerX.set(x);
+      pointerY.set(y);
+    }
+    setActiveItem(item);
   };
 
   return (
@@ -47,7 +71,7 @@ export const IndexSection: React.FC = () => {
         {indexItems.map((item) => (
           <li
             key={item.id}
-            onPointerEnter={() => setActiveItem(item)}
+            onPointerEnter={(e) => handlePointerEnter(item, e)}
             className="group grid min-h-[64px] grid-cols-1 items-start gap-2.5 py-4 transition-colors duration-150 hover:bg-white/60 md:grid-cols-[minmax(190px,1.4fr)_minmax(0,2.7fr)_96px_145px] md:items-center md:gap-4 md:px-3"
           >
             {/* Mobile Thumbnail */}

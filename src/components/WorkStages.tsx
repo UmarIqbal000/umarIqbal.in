@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { stages } from '@content/stages';
-import { StageLazyShell } from './stages/StageLazyShell';
 import { UtterStage } from './stages/UtterStage';
 import { ClipzillaStage } from './stages/ClipzillaStage';
 import { UncertaCatStage } from './stages/UncertaCatStage';
@@ -21,18 +20,9 @@ export const WorkStages: React.FC = () => {
 
       <div className="space-y-10 sm:space-y-14">
         <UtterStage stage={utter} />
-
-        <StageLazyShell minHeight="420px">
-          <ClipzillaStage stage={clipzilla} />
-        </StageLazyShell>
-
-        <StageLazyShell minHeight="380px">
-          <UncertaCatStage stage={uncertacat} />
-        </StageLazyShell>
-
-        <StageLazyShell minHeight="420px">
-          <CarbonStage stage={carbon} />
-        </StageLazyShell>
+        <ClipzillaStage stage={clipzilla} />
+        <UncertaCatStage stage={uncertacat} />
+        <CarbonStage stage={carbon} />
       </div>
     </section>
   );

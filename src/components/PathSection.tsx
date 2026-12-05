@@ -27,18 +27,20 @@ export const PathSection: React.FC = () => {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setExpandedId(isOpen ? null : item.id)}
-                className="grid min-h-[56px] w-full grid-cols-1 items-center gap-1 py-4 text-left transition-colors duration-150 hover:bg-white/60 md:grid-cols-12 md:gap-4 md:px-3"
+                className="grid min-h-[56px] w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 py-4 text-left transition-colors duration-150 hover:bg-white/60 md:grid-cols-12 md:gap-4 md:px-3"
               >
-                <span className="font-display text-[15px] text-slate md:col-span-3">
-                  {item.dates}
-                </span>
-                <span className="font-display text-[18px] font-semibold text-ink md:col-span-4">
-                  {item.role}
-                </span>
-                <span className="text-[16px] text-slate md:col-span-4">
-                  {item.org}
-                </span>
-                <span className="hidden justify-end text-slate md:col-span-1 md:flex">
+                <div className="flex flex-col gap-1 md:contents">
+                  <span className="font-display text-[15px] text-slate md:col-span-3">
+                    {item.dates}
+                  </span>
+                  <span className="font-display text-[18px] font-semibold text-ink md:col-span-4">
+                    {item.role}
+                  </span>
+                  <span className="text-[16px] text-slate md:col-span-4">
+                    {item.org}
+                  </span>
+                </div>
+                <span className="flex justify-end text-slate md:col-span-1">
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
