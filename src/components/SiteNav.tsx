@@ -7,10 +7,43 @@ import { siteMeta } from '@content/site';
 export const SiteNav: React.FC = () => {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const lastY = useRef(0);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sectionIds = ['work', 'index', 'path', 'contact'];
+    const updateActive = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > window.innerHeight + 100 && scrollBottom >= docHeight - 40) {
+        if (document.getElementById('contact')) {
+          setActiveSection('contact');
+          return;
+        }
+      }
+      let current: string | null = null;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -81,15 +114,30 @@ export const SiteNav: React.FC = () => {
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
-            {siteMeta.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-[44px] items-center rounded-full px-4 font-display text-[15px] font-medium text-slate transition-colors duration-200 hover:text-ink"
-              >
-                {item.label}
-              </a>
-            ))}
+            {siteMeta.nav.map((item) => {
+              const id = item.href.replace('/#', '');
+              const isActive = activeSection === id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative inline-flex min-h-[44px] items-center rounded-full px-4 font-display text-[15px] transition-colors duration-200 ${
+                    isActive
+                      ? 'font-semibold text-ink'
+                      : 'font-medium text-slate hover:text-ink'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-4 bottom-1.5 h-[2px] rounded-full bg-cobalt"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           <button

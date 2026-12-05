@@ -3,28 +3,18 @@ import { CharacterId } from '@content/footer-script';
 
 export interface PixelCharacterProps {
   id: CharacterId;
-  lookX: number; // -1.5 to 1.5
-  lookY: number; // -1.5 to 1.5
-  blinking: boolean;
-  waving: boolean;
-  facing: 1 | -1;
   compact?: boolean;
 }
 
 /**
  * Four doodle-style pixel-art characters inspired by Claude, Codex, Hermes, and Ollama,
  * drawn on an integer SVG pixel grid with crispEdges.
+ * Pupils and blink states are animated via DOM attributes/transforms in useFooterStage.
  */
 export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
   id,
-  lookX,
-  lookY,
-  blinking,
-  facing,
   compact = false,
 }) => {
-  const px = Math.round(lookX * 1.2);
-  const py = Math.round(lookY * 1.0);
   const scaleClass = compact ? 'h-12 w-12 sm:h-14 sm:w-14' : 'h-14 w-14 sm:h-16 sm:w-16';
 
   if (id === 'planner') {
@@ -35,7 +25,6 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
         shapeRendering="crispEdges"
         aria-hidden="true"
         className={scaleClass}
-        style={{ transform: `scaleX(${facing})` }}
       >
         {/* Sunburst rays */}
         <rect x="12" y="1" width="2" height="3" fill="#D97757" />
@@ -50,19 +39,18 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
         <rect x="5" y="7" width="16" height="8" fill="#E58A6B" />
         <rect x="7" y="6" width="12" height="10" fill="#D97757" />
         {/* Eyes */}
-        {blinking ? (
-          <>
-            <rect x="9" y="11" width="2" height="1" fill="#0D1B2A" />
-            <rect x="15" y="11" width="2" height="1" fill="#0D1B2A" />
-          </>
-        ) : (
-          <>
-            <rect x="9" y="9" width="3" height="3" fill="#FFFFFF" />
-            <rect x="14" y="9" width="3" height="3" fill="#FFFFFF" />
-            <rect x={10 + px} y={10 + py} width="2" height="2" fill="#0D1B2A" />
-            <rect x={15 + px} y={10 + py} width="2" height="2" fill="#0D1B2A" />
-          </>
-        )}
+        <g data-eyes-closed style={{ display: 'none' }}>
+          <rect x="9" y="11" width="2" height="1" fill="#0D1B2A" />
+          <rect x="15" y="11" width="2" height="1" fill="#0D1B2A" />
+        </g>
+        <g data-eyes-open>
+          <rect x="9" y="9" width="3" height="3" fill="#FFFFFF" />
+          <rect x="14" y="9" width="3" height="3" fill="#FFFFFF" />
+          <g data-pupils>
+            <rect x="10" y="10" width="2" height="2" fill="#0D1B2A" />
+            <rect x="15" y="10" width="2" height="2" fill="#0D1B2A" />
+          </g>
+        </g>
         {/* Legs */}
         <rect x="9" y="17" width="2" height="5" fill="#B85B3C" />
         <rect x="15" y="17" width="2" height="5" fill="#B85B3C" />
@@ -80,7 +68,6 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
         shapeRendering="crispEdges"
         aria-hidden="true"
         className={scaleClass}
-        style={{ transform: `scaleX(${facing})` }}
       >
         {/* Hexagonal knot silhouette */}
         <rect x="8" y="2" width="10" height="2" fill="#0D1B2A" />
@@ -92,19 +79,18 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
         <rect x="6" y="6" width="14" height="9" fill="#0A1420" />
         <rect x="11" y="4" width="4" height="2" fill="#38BDF8" />
         {/* Eyes */}
-        {blinking ? (
-          <>
-            <rect x="8" y="10" width="3" height="1" fill="#7DD3FC" />
-            <rect x="15" y="10" width="3" height="1" fill="#7DD3FC" />
-          </>
-        ) : (
-          <>
-            <rect x="8" y="9" width="3" height="3" fill="#38BDF8" />
-            <rect x="15" y="9" width="3" height="3" fill="#38BDF8" />
-            <rect x={9 + px} y={10 + py} width="1" height="2" fill="#FFFFFF" />
-            <rect x={16 + px} y={10 + py} width="1" height="2" fill="#FFFFFF" />
-          </>
-        )}
+        <g data-eyes-closed style={{ display: 'none' }}>
+          <rect x="8" y="10" width="3" height="1" fill="#7DD3FC" />
+          <rect x="15" y="10" width="3" height="1" fill="#7DD3FC" />
+        </g>
+        <g data-eyes-open>
+          <rect x="8" y="9" width="3" height="3" fill="#38BDF8" />
+          <rect x="15" y="9" width="3" height="3" fill="#38BDF8" />
+          <g data-pupils>
+            <rect x="9" y="10" width="1" height="2" fill="#FFFFFF" />
+            <rect x="16" y="10" width="1" height="2" fill="#FFFFFF" />
+          </g>
+        </g>
         {/* Legs */}
         <rect x="9" y="19" width="2" height="4" fill="#0D1B2A" />
         <rect x="15" y="19" width="2" height="4" fill="#0D1B2A" />
@@ -122,7 +108,6 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
         shapeRendering="crispEdges"
         aria-hidden="true"
         className={scaleClass}
-        style={{ transform: `scaleX(${facing})` }}
       >
         {/* Left & Right Helm Wings */}
         <rect x="2" y="4" width="3" height="2" fill="#F59E0B" />
@@ -137,19 +122,18 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
         <rect x="9" y="17" width="10" height="2" fill="#0F766E" />
         {/* Visor */}
         <rect x="8" y="8" width="12" height="6" fill="#0D1B2A" />
-        {blinking ? (
-          <>
-            <rect x="10" y="11" width="2" height="1" fill="#5EEAD4" />
-            <rect x="16" y="11" width="2" height="1" fill="#5EEAD4" />
-          </>
-        ) : (
-          <>
-            <rect x="10" y="9" width="3" height="3" fill="#CCFBF1" />
-            <rect x="15" y="9" width="3" height="3" fill="#CCFBF1" />
-            <rect x={11 + px} y={10 + py} width="1" height="2" fill="#0D1B2A" />
-            <rect x={16 + px} y={10 + py} width="1" height="2" fill="#0D1B2A" />
-          </>
-        )}
+        <g data-eyes-closed style={{ display: 'none' }}>
+          <rect x="10" y="11" width="2" height="1" fill="#5EEAD4" />
+          <rect x="16" y="11" width="2" height="1" fill="#5EEAD4" />
+        </g>
+        <g data-eyes-open>
+          <rect x="10" y="9" width="3" height="3" fill="#CCFBF1" />
+          <rect x="15" y="9" width="3" height="3" fill="#CCFBF1" />
+          <g data-pupils>
+            <rect x="11" y="10" width="1" height="2" fill="#0D1B2A" />
+            <rect x="16" y="10" width="1" height="2" fill="#0D1B2A" />
+          </g>
+        </g>
         {/* Legs */}
         <rect x="10" y="19" width="2" height="4" fill="#115E59" />
         <rect x="16" y="19" width="2" height="4" fill="#115E59" />
@@ -166,7 +150,6 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
       shapeRendering="crispEdges"
       aria-hidden="true"
       className={scaleClass}
-      style={{ transform: `scaleX(${facing})` }}
     >
       {/* Tall Llama Ears */}
       <rect x="7" y="1" width="2" height="4" fill="#0D1B2A" />
@@ -180,17 +163,16 @@ export const PixelCharacterSvg: React.FC<PixelCharacterProps> = ({
       <rect x="9" y="11" width="6" height="3" fill="#E2E8F0" />
       <rect x="11" y="12" width="2" height="1" fill="#0D1B2A" />
       {/* Eyes */}
-      {blinking ? (
-        <>
-          <rect x="8" y="9" width="2" height="1" fill="#0D1B2A" />
-          <rect x="14" y="9" width="2" height="1" fill="#0D1B2A" />
-        </>
-      ) : (
-        <>
-          <rect x={8 + px} y={8 + py} width="2" height="2" fill="#0D1B2A" />
-          <rect x={14 + px} y={8 + py} width="2" height="2" fill="#0D1B2A" />
-        </>
-      )}
+      <g data-eyes-closed style={{ display: 'none' }}>
+        <rect x="8" y="9" width="2" height="1" fill="#0D1B2A" />
+        <rect x="14" y="9" width="2" height="1" fill="#0D1B2A" />
+      </g>
+      <g data-eyes-open>
+        <g data-pupils>
+          <rect x="8" y="8" width="2" height="2" fill="#0D1B2A" />
+          <rect x="14" y="8" width="2" height="2" fill="#0D1B2A" />
+        </g>
+      </g>
       {/* Violet collar/scarf & body */}
       <rect x="7" y="16" width="10" height="3" fill="#7C3AED" />
       <rect x="8" y="19" width="8" height="2" fill="#F8FAFC" />

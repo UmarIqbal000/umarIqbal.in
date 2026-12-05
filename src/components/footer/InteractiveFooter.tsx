@@ -17,14 +17,14 @@ export const InteractiveFooter: React.FC = () => {
   const emailBtnRef = useRef<HTMLAnchorElement>(null);
 
   const {
-    snapshot,
-    reducedMotion,
     isMobile,
-    charSize,
     activeSpeakerId,
     activeScriptText,
     triggerCelebration,
     setEmailHover,
+    setCharRef,
+    setScaleRef,
+    setBubbleRef,
   } = useFooterStage({ footerRef, dividerRef, emailBtnRef });
 
   const handleCopyEmail = async () => {
@@ -82,10 +82,10 @@ export const InteractiveFooter: React.FC = () => {
             </button>
           </div>
 
-          {/* Extra top margin reserves room above the divider line for characters */}
+          {/* Extra top margin reserves room above the divider line for characters and 14px bubbles */}
           <div
             ref={dividerRef}
-            className="relative z-20 mt-20 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-8 sm:mt-24"
+            className="relative z-20 mt-28 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-8 sm:mt-32"
           >
             {siteMeta.socials.map((s) => (
               <a
@@ -107,50 +107,36 @@ export const InteractiveFooter: React.FC = () => {
         </div>
       </div>
 
-      {/* Decorative Pixel Character Stage (unclickable) */}
+      {/* Decorative Pixel Character Stage (unclickable, animated via refs) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 overflow-hidden select-none"
       >
         {CHARACTER_ORDER.map((id) => {
-          const c = snapshot[id];
-          const bubble =
-            c.bubbleText ?? (activeSpeakerId === id ? activeScriptText : null);
-
-          const translateX = c.x;
-          const translateY = c.y - charSize + c.breathY;
+          const bubble = activeSpeakerId === id ? activeScriptText : null;
 
           return (
             <div
               key={id}
-              style={{
-                transform: `translate3d(${translateX}px, ${translateY}px, 0)`,
-                willChange: 'transform',
-              }}
+              ref={setCharRef(id)}
+              style={{ willChange: 'transform' }}
               className="pointer-events-none absolute top-0 left-0"
             >
               {bubble && (
-                <div className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-ink/15 bg-white px-2.5 py-1 font-display text-[11px] font-semibold text-ink shadow-sm">
+                <div
+                  ref={setBubbleRef(id)}
+                  className="pointer-events-none absolute -top-10 left-0 z-30 whitespace-nowrap rounded-full border border-ink/15 bg-white px-3 py-1 font-display text-[14px] font-semibold text-ink shadow-sm"
+                >
                   {bubble}
                 </div>
               )}
 
               <div
-                style={{
-                  transform: `scale(${c.scaleX}, ${c.scaleY})`,
-                  transformOrigin: 'bottom center',
-                }}
+                ref={setScaleRef(id)}
+                style={{ transformOrigin: 'bottom center' }}
                 className="pointer-events-none p-0.5"
               >
-                <PixelCharacterSvg
-                  id={id}
-                  lookX={c.lookX}
-                  lookY={c.lookY}
-                  blinking={reducedMotion ? false : c.blinking}
-                  waving={reducedMotion ? false : c.waving}
-                  facing={c.facing}
-                  compact={isMobile}
-                />
+                <PixelCharacterSvg id={id} compact={isMobile} />
               </div>
             </div>
           );

@@ -2,35 +2,28 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  CHARACTER_NAMES,
   CharacterId,
-  CLICK_LINES,
   EMAIL_HOVER_LINE,
   HANDOFF_SCRIPT,
 } from '@content/footer-script';
 
-export interface CharacterState {
+interface CharacterState {
   id: CharacterId;
   x: number;
-  y: number; // feet Y relative to footer top
+  y: number;
   vx: number;
   vy: number;
   targetX: number;
-  platform: 'divider' | 'card';
   facing: 1 | -1;
   scaleX: number;
   scaleY: number;
   breathY: number;
   blinking: boolean;
-  waving: boolean;
-  dragging: boolean;
   lookX: number;
   lookY: number;
-  bubbleText: string | null;
   nextActionAt: number;
   nextBlinkAt: number;
   blinkEndAt: number;
-  bubbleEndAt: number;
 }
 
 interface StageBounds {
@@ -40,10 +33,6 @@ interface StageBounds {
   dividerY: number;
   dividerMinX: number;
   dividerMaxX: number;
-  cardY: number;
-  cardMinX: number;
-  cardMaxX: number;
-  hasElevatedCard: boolean;
   emailCenterX: number;
   emailCenterY: number;
   charSize: number;
@@ -62,12 +51,12 @@ export function useFooterStage(refs: {
 }) {
   const { footerRef, dividerRef, emailBtnRef } = refs;
 
-  const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [inView, setInView] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [scriptIdx, setScriptIdx] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [emailBubbleActive, setEmailBubbleActive] = useState(false);
 
   const boundsRef = useRef<StageBounds>({
     footerLeft: 0,
@@ -76,10 +65,6 @@ export function useFooterStage(refs: {
     dividerY: 240,
     dividerMinX: 24,
     dividerMaxX: 520,
-    cardY: 80,
-    cardMinX: 600,
-    cardMaxX: 960,
-    hasElevatedCard: true,
     emailCenterX: 120,
     emailCenterY: 160,
     charSize: 56,
@@ -92,15 +77,11 @@ export function useFooterStage(refs: {
   });
 
   const emailHoveredRef = useRef(false);
-  const dragRef = useRef<{
-    id: CharacterId;
-    pointerId: number;
-    offsetX: number;
-    offsetY: number;
-    startX: number;
-    startY: number;
-    moved: boolean;
-  } | null>(null);
+  const emailBubbleTimerRef = useRef<number | null>(null);
+
+  const charElsRef = useRef<Partial<Record<CharacterId, HTMLDivElement | null>>>({});
+  const scaleElsRef = useRef<Partial<Record<CharacterId, HTMLDivElement | null>>>({});
+  const bubbleElsRef = useRef<Partial<Record<CharacterId, HTMLDivElement | null>>>({});
 
   const charsRef = useRef<Record<CharacterId, CharacterState>>({
     planner: {
@@ -110,21 +91,16 @@ export function useFooterStage(refs: {
       vx: 0,
       vy: 0,
       targetX: 40,
-      platform: 'divider',
       facing: 1,
       scaleX: 1,
       scaleY: 1,
       breathY: 0,
       blinking: false,
-      waving: false,
-      dragging: false,
       lookX: 0,
       lookY: 0,
-      bubbleText: null,
       nextActionAt: 700,
       nextBlinkAt: 1500,
       blinkEndAt: 0,
-      bubbleEndAt: 0,
     },
     coder: {
       id: 'coder',
@@ -133,21 +109,16 @@ export function useFooterStage(refs: {
       vx: 0,
       vy: 0,
       targetX: 150,
-      platform: 'divider',
       facing: 1,
       scaleX: 1,
       scaleY: 1,
       breathY: 0,
       blinking: false,
-      waving: false,
-      dragging: false,
       lookX: 0,
       lookY: 0,
-      bubbleText: null,
       nextActionAt: 1200,
       nextBlinkAt: 2100,
       blinkEndAt: 0,
-      bubbleEndAt: 0,
     },
     tester: {
       id: 'tester',
@@ -156,21 +127,16 @@ export function useFooterStage(refs: {
       vx: 0,
       vy: 0,
       targetX: 270,
-      platform: 'divider',
       facing: -1,
       scaleX: 1,
       scaleY: 1,
       breathY: 0,
       blinking: false,
-      waving: false,
-      dragging: false,
       lookX: 0,
       lookY: 0,
-      bubbleText: null,
       nextActionAt: 1700,
       nextBlinkAt: 2700,
       blinkEndAt: 0,
-      bubbleEndAt: 0,
     },
     runner: {
       id: 'runner',
@@ -179,95 +145,125 @@ export function useFooterStage(refs: {
       vx: 0,
       vy: 0,
       targetX: 390,
-      platform: 'divider',
       facing: -1,
       scaleX: 1,
       scaleY: 1,
       breathY: 0,
       blinking: false,
-      waving: false,
-      dragging: false,
       lookX: 0,
       lookY: 0,
-      bubbleText: null,
       nextActionAt: 2200,
       nextBlinkAt: 1800,
       blinkEndAt: 0,
-      bubbleEndAt: 0,
     },
   });
 
-  const [snapshot, setSnapshot] = useState<Record<CharacterId, CharacterState>>(
-    () => ({ ...charsRef.current })
-  );
+  const applyCharacterDom = useCallback((id: CharacterId) => {
+    const c = charsRef.current[id];
+    const b = boundsRef.current;
+    const charEl = charElsRef.current[id];
+    const scaleEl = scaleElsRef.current[id];
+    const bubbleEl = bubbleElsRef.current[id];
 
-  const measureBounds = useCallback((resetPositions = false) => {
-    const footer = footerRef.current;
-    const divider = dividerRef.current;
-    const emailBtn = emailBtnRef.current;
-    if (!footer || !divider) return;
+    if (charEl) {
+      const ty = c.y - b.charSize + c.breathY;
+      charEl.style.transform = `translate3d(${c.x}px, ${ty}px, 0)`;
 
-    const fr = footer.getBoundingClientRect();
-    const dr = divider.getBoundingClientRect();
-    const er = emailBtn?.getBoundingClientRect();
-
-    const mobile = window.innerWidth < 640;
-    setIsMobile(mobile);
-    const charSize = mobile ? 48 : 60;
-
-    const dividerY = dr.top - fr.top;
-    const dividerMinX = clamp(dr.left - fr.left + 8, 8, fr.width - charSize - 8);
-    const dividerMaxX = clamp(dr.right - fr.left - charSize - 8, dividerMinX + 40, fr.width - charSize - 8);
-
-    const hasElevatedCard = false;
-    const cardY = dividerY;
-    const cardMinX = dividerMinX;
-    const cardMaxX = dividerMaxX;
-
-    boundsRef.current = {
-      footerLeft: fr.left,
-      footerTop: fr.top,
-      footerWidth: fr.width,
-      dividerY,
-      dividerMinX,
-      dividerMaxX,
-      cardY,
-      cardMinX,
-      cardMaxX,
-      hasElevatedCard,
-      emailCenterX: er ? er.left - fr.left + er.width / 2 : dividerMinX + 60,
-      emailCenterY: er ? er.top - fr.top + er.height / 2 : dividerY - 60,
-      charSize,
-    };
-
-    if (resetPositions) {
-      const span = Math.max(120, dividerMaxX - dividerMinX);
-      IDS.forEach((id, i) => {
-        const c = charsRef.current[id];
-        const slotX = dividerMinX + (span * i) / 3;
-        c.x = clamp(slotX, dividerMinX, dividerMaxX);
-        c.targetX = c.x;
-        c.platform = 'divider';
-        c.y = dividerY;
-        c.vy = 0;
-        c.vx = 0;
-      });
-      setSnapshot({ ...charsRef.current });
-    } else {
-      IDS.forEach((id) => {
-        const c = charsRef.current[id];
-        if (!c.dragging) {
-          const minX = c.platform === 'card' && hasElevatedCard ? cardMinX : dividerMinX;
-          const maxX = c.platform === 'card' && hasElevatedCard ? cardMaxX : dividerMaxX;
-          c.x = clamp(c.x, minX, maxX);
-          c.targetX = clamp(c.targetX, minX, maxX);
-          if (c.vy === 0) {
-            c.y = c.platform === 'card' && hasElevatedCard ? cardY : dividerY;
-          }
-        }
-      });
+      const openEyes = charEl.querySelector<SVGGElement>('[data-eyes-open]');
+      const closedEyes = charEl.querySelector<SVGGElement>('[data-eyes-closed]');
+      const pupils = charEl.querySelector<SVGGElement>('[data-pupils]');
+      if (openEyes && closedEyes) {
+        openEyes.style.display = c.blinking ? 'none' : '';
+        closedEyes.style.display = c.blinking ? '' : 'none';
+      }
+      if (pupils) {
+        const px = Math.round(c.lookX * 1.2);
+        const py = Math.round(c.lookY * 1.0);
+        pupils.style.transform = `translate(${px}px, ${py}px)`;
+      }
     }
-  }, [footerRef, dividerRef, emailBtnRef]);
+
+    if (scaleEl) {
+      scaleEl.style.transform = `scale(${c.scaleX * c.facing}, ${c.scaleY})`;
+    }
+
+    if (bubbleEl) {
+      const bw = bubbleEl.offsetWidth;
+      if (bw > 0) {
+        const centerX = c.x + b.charSize / 2;
+        const desiredLeft = centerX - bw / 2;
+        const clampedLeft = clamp(desiredLeft, 8, Math.max(8, b.footerWidth - bw - 8));
+        const offsetFromChar = clampedLeft - c.x;
+        bubbleEl.style.transform = `translate3d(${offsetFromChar}px, 0, 0)`;
+      }
+    }
+  }, []);
+
+  const syncAllDom = useCallback(() => {
+    IDS.forEach(applyCharacterDom);
+  }, [applyCharacterDom]);
+
+  const measureBounds = useCallback(
+    (resetPositions = false) => {
+      const footer = footerRef.current;
+      const divider = dividerRef.current;
+      const emailBtn = emailBtnRef.current;
+      if (!footer || !divider) return;
+
+      const fr = footer.getBoundingClientRect();
+      const dr = divider.getBoundingClientRect();
+      const er = emailBtn?.getBoundingClientRect();
+
+      const mobile = window.innerWidth < 640;
+      setIsMobile(mobile);
+      const charSize = mobile ? 48 : 60;
+
+      const dividerY = dr.top - fr.top;
+      const dividerMinX = clamp(dr.left - fr.left + 8, 8, fr.width - charSize - 8);
+      const dividerMaxX = clamp(
+        dr.right - fr.left - charSize - 8,
+        dividerMinX + 40,
+        fr.width - charSize - 8
+      );
+
+      boundsRef.current = {
+        footerLeft: fr.left,
+        footerTop: fr.top,
+        footerWidth: fr.width,
+        dividerY,
+        dividerMinX,
+        dividerMaxX,
+        emailCenterX: er ? er.left - fr.left + er.width / 2 : dividerMinX + 60,
+        emailCenterY: er ? er.top - fr.top + er.height / 2 : dividerY - 60,
+        charSize,
+      };
+
+      if (resetPositions) {
+        const span = Math.max(120, dividerMaxX - dividerMinX);
+        IDS.forEach((id, i) => {
+          const c = charsRef.current[id];
+          const slotX = dividerMinX + (span * i) / 3;
+          c.x = clamp(slotX, dividerMinX, dividerMaxX);
+          c.targetX = c.x;
+          c.y = dividerY;
+          c.vy = 0;
+          c.vx = 0;
+        });
+      } else {
+        IDS.forEach((id) => {
+          const c = charsRef.current[id];
+          c.x = clamp(c.x, dividerMinX, dividerMaxX);
+          c.targetX = clamp(c.targetX, dividerMinX, dividerMaxX);
+          if (c.vy === 0) {
+            c.y = dividerY;
+          }
+        });
+      }
+
+      syncAllDom();
+    },
+    [footerRef, dividerRef, emailBtnRef, syncAllDom]
+  );
 
   // Media query, visibility, intersection, resize
   useEffect(() => {
@@ -302,6 +298,7 @@ export function useFooterStage(refs: {
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', onResize);
       observer?.disconnect();
+      if (emailBubbleTimerRef.current) window.clearTimeout(emailBubbleTimerRef.current);
     };
   }, [footerRef, measureBounds]);
 
@@ -317,18 +314,18 @@ export function useFooterStage(refs: {
 
   // Scripted handoff dialogue loop
   useEffect(() => {
-    if (paused || reducedMotion || tabHidden || !inView) return;
+    if (reducedMotion || tabHidden || !inView) return;
 
     const timer = window.setInterval(() => {
       setScriptIdx((prev) => (prev + 1) % HANDOFF_SCRIPT.length);
     }, 1900);
 
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, tabHidden, inView]);
+  }, [reducedMotion, tabHidden, inView]);
 
-  // Turn all characters to face whoever is speaking
+  // Turn all characters to face whoever is speaking & clamp active bubble
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (reducedMotion) return;
     const speakerId = HANDOFF_SCRIPT[scriptIdx].character;
     const speaker = charsRef.current[speakerId];
     IDS.forEach((id) => {
@@ -336,11 +333,12 @@ export function useFooterStage(refs: {
       const c = charsRef.current[id];
       c.facing = speaker.x >= c.x ? 1 : -1;
     });
-  }, [scriptIdx, paused, reducedMotion]);
+    syncAllDom();
+  }, [scriptIdx, emailBubbleActive, reducedMotion, syncAllDom]);
 
-  // Main animation loop (stops when off-screen, hidden, paused, or reduced-motion)
+  // Main animation loop (pure ref/DOM updates, zero setState per frame)
   useEffect(() => {
-    if (paused || reducedMotion || tabHidden || !inView) return;
+    if (reducedMotion || tabHidden || !inView) return;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -353,12 +351,6 @@ export function useFooterStage(refs: {
 
       IDS.forEach((id, i) => {
         const c = charsRef.current[id];
-
-        // Clear expired click/hover speech bubble
-        if (c.bubbleText && c.bubbleEndAt > 0 && now > c.bubbleEndAt) {
-          c.bubbleText = null;
-          c.bubbleEndAt = 0;
-        }
 
         // Staggered blinking
         if (!c.blinking && now >= c.nextBlinkAt) {
@@ -387,44 +379,18 @@ export function useFooterStage(refs: {
           c.lookY = clamp((dy / dist) * 1.35, -1.5, 1.5);
         }
 
-        if (c.dragging) {
-          c.scaleX += (1.06 - c.scaleX) * 0.2;
-          c.scaleY += (0.94 - c.scaleY) * 0.2;
-          c.breathY = 0;
-          return;
-        }
-
         // Idle breathing (staggered)
         c.breathY = Math.sin(now * 0.0044 + i * 1.4) * 1.8;
 
-        const floorY = c.platform === 'card' && b.hasElevatedCard ? b.cardY : b.dividerY;
+        const floorY = b.dividerY;
         const onFloor = Math.abs(c.y - floorY) < 1 && Math.abs(c.vy) < 1;
 
         // Autonomous staggered movement
         if (onFloor && now >= c.nextActionAt && !emailHoveredRef.current) {
           const roll = Math.random();
-          if (b.hasElevatedCard && roll < 0.25) {
-            // Hop between divider line and top of handoff card
-            if (c.platform === 'divider') {
-              c.platform = 'card';
-              c.targetX = b.cardMinX + Math.random() * Math.max(20, b.cardMaxX - b.cardMinX);
-              c.vy = -440;
-              c.scaleX = 0.86;
-              c.scaleY = 1.16;
-            } else {
-              c.platform = 'divider';
-              c.targetX = b.dividerMinX + Math.random() * Math.max(20, b.dividerMaxX - b.dividerMinX);
-              c.vy = -260;
-              c.scaleX = 0.88;
-              c.scaleY = 1.14;
-            }
-          } else if (roll < 0.72) {
-            // Walk along current floor
-            const minX = c.platform === 'card' && b.hasElevatedCard ? b.cardMinX : b.dividerMinX;
-            const maxX = c.platform === 'card' && b.hasElevatedCard ? b.cardMaxX : b.dividerMaxX;
-            c.targetX = minX + Math.random() * Math.max(20, maxX - minX);
+          if (roll < 0.72) {
+            c.targetX = b.dividerMinX + Math.random() * Math.max(20, b.dividerMaxX - b.dividerMinX);
           } else {
-            // Small playful hop in place
             c.vy = -280;
             c.scaleX = 0.88;
             c.scaleY = 1.14;
@@ -448,7 +414,6 @@ export function useFooterStage(refs: {
           c.vy += 1250 * dt;
           c.y += c.vy * dt;
 
-          // Stretch while rising/falling
           if (c.vy < -120) {
             c.scaleX += (0.88 - c.scaleX) * 0.22;
             c.scaleY += (1.14 - c.scaleY) * 0.22;
@@ -457,7 +422,6 @@ export function useFooterStage(refs: {
           if (c.y >= floorY) {
             c.y = floorY;
             if (c.vy > 210) {
-              // Bounce + landing squash
               c.vy = -c.vy * 0.34;
               c.scaleX = 1.18;
               c.scaleY = 0.82;
@@ -468,32 +432,19 @@ export function useFooterStage(refs: {
             }
           }
         } else {
-          // Settle squash/stretch back to 1
           c.scaleX += (1 - c.scaleX) * 0.18;
           c.scaleY += (1 - c.scaleY) * 0.18;
         }
+
+        applyCharacterDom(id);
       });
 
-      setSnapshot({ ...charsRef.current });
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [paused, reducedMotion, tabHidden, inView, footerRef]);
-
-  // Actions
-  const triggerJumpAndLine = useCallback((id: CharacterId) => {
-    const c = charsRef.current[id];
-    const lines = CLICK_LINES[id];
-    const line = lines[Math.floor(Math.random() * lines.length)];
-    c.vy = -340;
-    c.scaleX = 0.86;
-    c.scaleY = 1.16;
-    c.bubbleText = line;
-    c.bubbleEndAt = performance.now() + 2200;
-    setSnapshot({ ...charsRef.current });
-  }, []);
+  }, [reducedMotion, tabHidden, inView, footerRef, applyCharacterDom]);
 
   const triggerCelebration = useCallback(() => {
     if (reducedMotion) return;
@@ -503,139 +454,67 @@ export function useFooterStage(refs: {
       c.scaleX = 0.86;
       c.scaleY = 1.15;
     });
-    setSnapshot({ ...charsRef.current });
-  }, [reducedMotion]);
+    syncAllDom();
+  }, [reducedMotion, syncAllDom]);
 
   const setEmailHover = useCallback((hovered: boolean) => {
     emailHoveredRef.current = hovered;
+    if (emailBubbleTimerRef.current) {
+      window.clearTimeout(emailBubbleTimerRef.current);
+      emailBubbleTimerRef.current = null;
+    }
     if (hovered) {
-      const c = charsRef.current.planner;
-      c.bubbleText = EMAIL_HOVER_LINE;
-      c.bubbleEndAt = performance.now() + 2500;
-      setSnapshot({ ...charsRef.current });
+      setEmailBubbleActive(true);
+      emailBubbleTimerRef.current = window.setTimeout(() => {
+        setEmailBubbleActive(false);
+      }, 2500);
     } else {
-      const c = charsRef.current.planner;
-      if (c.bubbleText === EMAIL_HOVER_LINE) {
-        c.bubbleText = null;
-        c.bubbleEndAt = 0;
-      }
-      setSnapshot({ ...charsRef.current });
+      setEmailBubbleActive(false);
     }
   }, []);
 
-  const setCharacterHover = useCallback((id: CharacterId, waving: boolean) => {
-    charsRef.current[id].waving = waving;
-    setSnapshot({ ...charsRef.current });
-  }, []);
-
-  const handlePointerDown = useCallback(
-    (id: CharacterId, e: React.PointerEvent<HTMLButtonElement>) => {
-      if (reducedMotion) {
-        triggerJumpAndLine(id);
-        return;
-      }
-      const fr = footerRef.current?.getBoundingClientRect();
-      if (!fr) return;
-      const c = charsRef.current[id];
-      const pointerX = e.clientX - fr.left;
-      const pointerY = e.clientY - fr.top;
-
-      dragRef.current = {
-        id,
-        pointerId: e.pointerId,
-        offsetX: pointerX - c.x,
-        offsetY: pointerY - c.y,
-        startX: e.clientX,
-        startY: e.clientY,
-        moved: false,
-      };
+  const setCharRef = useCallback(
+    (id: CharacterId) => (el: HTMLDivElement | null) => {
+      charElsRef.current[id] = el;
     },
-    [footerRef, reducedMotion, triggerJumpAndLine]
+    []
   );
 
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const d = dragRef.current;
-      if (!d || d.pointerId !== e.pointerId) return;
-      const dist = Math.hypot(e.clientX - d.startX, e.clientY - d.startY);
-      if (dist > 6) {
-        d.moved = true;
-      }
-      if (!d.moved) return;
+  const setScaleRef = useCallback(
+    (id: CharacterId) => (el: HTMLDivElement | null) => {
+      scaleElsRef.current[id] = el;
+    },
+    []
+  );
 
-      const fr = footerRef.current?.getBoundingClientRect();
-      const b = boundsRef.current;
-      if (!fr) return;
-
-      const c = charsRef.current[d.id];
-      c.dragging = true;
-      c.vy = 0;
-      c.x = clamp(e.clientX - fr.left - d.offsetX, 8, b.footerWidth - b.charSize - 8);
-      c.y = clamp(e.clientY - fr.top - d.offsetY, b.charSize + 8, b.dividerY + 12);
-      setSnapshot({ ...charsRef.current });
-    };
-
-    const onUp = (e: PointerEvent) => {
-      const d = dragRef.current;
-      if (!d || d.pointerId !== e.pointerId) return;
-      dragRef.current = null;
-      const c = charsRef.current[d.id];
-      const b = boundsRef.current;
-
-      if (!d.moved) {
-        c.dragging = false;
-        triggerJumpAndLine(d.id);
-        return;
-      }
-
-      c.dragging = false;
-      // Drop onto card top if released over it, otherwise fall to divider floor
-      if (
-        b.hasElevatedCard &&
-        c.x >= b.cardMinX - 10 &&
-        c.x <= b.cardMaxX + 10 &&
-        c.y <= b.cardY + 28
-      ) {
-        c.platform = 'card';
-        c.targetX = clamp(c.x, b.cardMinX, b.cardMaxX);
-      } else {
-        c.platform = 'divider';
-        c.targetX = clamp(c.x, b.dividerMinX, b.dividerMaxX);
-      }
-      c.vy = 140;
-      setSnapshot({ ...charsRef.current });
-    };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
-    };
-  }, [footerRef, triggerJumpAndLine]);
+  const setBubbleRef = useCallback(
+    (id: CharacterId) => (el: HTMLDivElement | null) => {
+      bubbleElsRef.current[id] = el;
+    },
+    []
+  );
 
   const currentScriptLine = HANDOFF_SCRIPT[scriptIdx];
-  const activeSpeakerId: CharacterId | null = paused || reducedMotion ? null : currentScriptLine.character;
-  const cardLineText = paused
-    ? 'Paused'
-    : `${CHARACTER_NAMES[currentScriptLine.character]}: "${currentScriptLine.text}"`;
+  const activeSpeakerId: CharacterId | null = emailBubbleActive
+    ? 'planner'
+    : reducedMotion
+      ? null
+      : currentScriptLine.character;
+  const activeScriptText: string | null = emailBubbleActive
+    ? EMAIL_HOVER_LINE
+    : reducedMotion
+      ? null
+      : currentScriptLine.text;
 
   return {
-    snapshot,
-    paused,
-    setPaused,
     reducedMotion,
     isMobile,
-    charSize: boundsRef.current.charSize,
     activeSpeakerId,
-    activeScriptText: currentScriptLine.text,
-    cardLineText,
-    triggerJumpAndLine,
+    activeScriptText,
     triggerCelebration,
     setEmailHover,
-    setCharacterHover,
-    handlePointerDown,
+    setCharRef,
+    setScaleRef,
+    setBubbleRef,
   };
 }
