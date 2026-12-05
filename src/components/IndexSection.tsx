@@ -72,37 +72,39 @@ export const IndexSection: React.FC = () => {
           <li
             key={item.id}
             onPointerEnter={(e) => handlePointerEnter(item, e)}
-            className="group grid min-h-[64px] grid-cols-1 items-start gap-2.5 py-4 transition-colors duration-150 hover:bg-white/60 md:grid-cols-[minmax(190px,1.4fr)_minmax(0,2.7fr)_96px_145px] md:items-center md:gap-4 md:px-3"
+            className="group relative grid min-h-[64px] grid-cols-1 items-start gap-2.5 py-4 transition-colors duration-150 hover:bg-white/60 md:grid-cols-[minmax(190px,1.4fr)_minmax(0,2.7fr)_96px_145px] md:items-center md:gap-4 md:px-3"
           >
-            {/* Mobile Thumbnail */}
-            {item.previewImage && (
-              <img
-                src={item.previewImage}
-                alt=""
-                width={120}
-                height={64}
-                loading="lazy"
-                className="h-14 w-24 rounded-lg border border-ink/10 object-cover md:hidden"
-              />
-            )}
-
-            {/* Title */}
-            <div>
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onFocus={(e) => handleRowFocus(item, e.currentTarget)}
-                onBlur={() => setActiveItem(null)}
-                className="inline-flex items-center gap-1.5 font-display text-[19px] font-bold text-ink hover:text-cobalt group-hover:text-cobalt"
-              >
-                <span>{item.name}</span>
-                <ArrowUpRight
-                  size={16}
-                  aria-hidden="true"
-                  className="shrink-0 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            {/* Mobile Thumbnail + Title side-by-side */}
+            <div className="flex items-center gap-3 md:contents">
+              {item.previewImage && (
+                <img
+                  src={item.previewImage}
+                  alt=""
+                  width={120}
+                  height={64}
+                  loading="lazy"
+                  className="h-12 w-20 shrink-0 rounded-lg border border-ink/10 object-cover md:hidden"
                 />
-              </a>
+              )}
+
+              {/* Title (stretched-link covers entire row) */}
+              <div>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onFocus={(e) => handleRowFocus(item, e.currentTarget)}
+                  onBlur={() => setActiveItem(null)}
+                  className="inline-flex items-center gap-1.5 font-display text-[19px] font-bold text-ink after:absolute after:inset-0 after:content-[''] hover:text-cobalt group-hover:text-cobalt"
+                >
+                  <span>{item.name}</span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="shrink-0 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              </div>
             </div>
 
             {/* Description (+ optional DOI line) */}
@@ -114,19 +116,19 @@ export const IndexSection: React.FC = () => {
                     href={item.doiHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-display text-[13px] font-medium text-cobalt hover:underline"
+                    className="relative z-10 inline-flex min-h-[44px] items-center gap-1 font-display text-[14px] font-medium text-cobalt hover:underline"
                   >
                     <span>{item.doi}</span>
-                    <ArrowUpRight size={13} aria-hidden="true" />
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </p>
               )}
             </div>
 
-            {/* Year + Status: stacked below on mobile, fixed columns on desktop */}
+            {/* Year + Status: on one line on mobile, fixed columns on desktop */}
             <div className="flex items-center justify-between gap-4 font-display text-[14px] md:contents">
-              <span className="tabular-nums text-slate md:text-right">{item.year}</span>
-              <span className="font-medium text-ink md:text-right">{item.status}</span>
+              <span className="whitespace-nowrap tabular-nums text-slate md:text-right">{item.year}</span>
+              <span className="whitespace-nowrap font-medium text-ink md:text-right">{item.status}</span>
             </div>
           </li>
         ))}

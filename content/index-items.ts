@@ -2,14 +2,6 @@ import { CredentialItem, IndexItem } from './types';
 
 export const indexItems: IndexItem[] = [
   {
-    id: 'carbon-ssrn',
-    name: 'Carbon-aware LLM scheduling',
-    line: 'Phase-disaggregated inference and serverless keep-alive evaluated under ISO/IEC 21031:2024 SCI across 3,510 simulation runs.',
-    year: '2026',
-    status: 'Preprint · SSRN',
-    href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7715978',
-  },
-  {
     id: 'ninzae',
     name: 'Ninzae',
     line: 'Engineering learning platform with Exam Gennie PYQ prediction and resume prompts for 200+ companies.',

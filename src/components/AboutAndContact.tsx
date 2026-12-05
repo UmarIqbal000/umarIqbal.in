@@ -159,16 +159,29 @@ export const AboutAndContact: React.FC = () => {
               </h3>
 
               <ul className="mt-5 divide-y divide-ink/10">
-                {credentialsList.map((cred) => (
-                  <li key={cred.title} className="py-3.5">
-                    <p className="font-display text-[16px] font-semibold text-ink">
-                      {cred.title}
-                    </p>
-                    <p className="mt-0.5 text-[14px] text-slate">
-                      {cred.issuer}: {cred.detail}
-                    </p>
-                  </li>
-                ))}
+                {credentialsList
+                  .filter((cred) => Boolean(cred.image))
+                  .map((cred) => (
+                    <li key={cred.title} className="py-3.5">
+                      <p className="font-display text-[16px] font-semibold text-ink">
+                        {cred.title}
+                      </p>
+                      <p className="mt-0.5 text-[14px] text-slate">
+                        {cred.issuer}: {cred.detail}
+                      </p>
+                      {cred.verifyHref && (
+                        <a
+                          href={cred.verifyHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex min-h-[44px] items-center gap-1 font-display text-[14px] font-semibold text-cobalt hover:underline"
+                        >
+                          <span>Verify credential</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </li>
+                  ))}
               </ul>
 
               <div className="mt-6">
@@ -178,7 +191,7 @@ export const AboutAndContact: React.FC = () => {
                   onClick={() => setCertModalOpen(true)}
                   className="inline-flex min-h-[44px] items-center rounded-full border border-ink/20 bg-mist px-5 font-display text-[15px] font-semibold text-ink transition-colors hover:border-ink/40"
                 >
-                  All certificates
+                  All certificates ({credentialsList.length})
                 </button>
               </div>
             </div>
@@ -265,7 +278,7 @@ export const AboutAndContact: React.FC = () => {
                     <h4 className="border-b border-ink/10 pb-2 font-display text-[17px] font-bold text-ink">
                       {issuer}
                     </h4>
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
                       {items.map((c) => (
                         <article
                           key={c.title}
