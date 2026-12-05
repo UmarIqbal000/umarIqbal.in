@@ -42,7 +42,7 @@ export const InteractiveFooter: React.FC = () => {
     <footer
       ref={footerRef}
       id="contact"
-      className="relative overflow-x-clip border-t border-ink/12 bg-white py-14 sm:py-24"
+      className="relative overflow-x-clip rounded-t-[24px] border-t border-ink/12 bg-white py-14 sm:rounded-t-[32px] sm:py-24"
     >
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8">
         <div>

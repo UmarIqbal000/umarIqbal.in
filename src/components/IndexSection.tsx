@@ -72,7 +72,7 @@ export const IndexSection: React.FC = () => {
           <li
             key={item.id}
             onPointerEnter={(e) => handlePointerEnter(item, e)}
-            className="group relative grid min-h-[64px] grid-cols-1 items-start gap-2.5 py-4 transition-colors duration-150 hover:bg-white/60 md:grid-cols-[minmax(190px,1.4fr)_minmax(0,2.7fr)_96px_145px] md:items-center md:gap-4 md:px-3"
+            className="group relative grid min-h-[64px] grid-cols-1 items-start gap-2.5 py-4 transition-colors duration-150 hover:bg-white/60 md:grid-cols-[minmax(190px,1.4fr)_minmax(0,2.5fr)_96px_190px] md:items-center md:gap-4 md:px-3"
           >
             {/* Mobile Thumbnail + Title side-by-side */}
             <div className="flex items-center gap-3 md:contents">

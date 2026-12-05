@@ -63,7 +63,7 @@ export const indexItems: IndexItem[] = [
     doi: 'DOI: 10.13140/RG.2.2.25770.27844',
     doiHref: 'https://doi.org/10.13140/RG.2.2.25770.27844',
     year: '2024',
-    status: 'Self-published',
+    status: 'Preprint · ResearchGate',
     href: 'https://www.researchgate.net/publication/387481197',
     metric: {
       value: '98.63%',

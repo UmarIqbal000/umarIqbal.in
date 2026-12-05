@@ -15,22 +15,16 @@ interface SlideItem {
 }
 
 const SLIDES: SlideItem[] = [
-  {
-    src: siteMeta.portrait.src,
-    srcSet: '/images/portrait-sm.webp 560w, /images/portrait.webp 900w',
-    alt: siteMeta.portrait.alt,
-    isAi: false,
-  },
-  { src: '/slides/slide-01.webp', alt: 'AI-generated front-facing studio portrait of Umar Iqbal in a dark navy sweater', isAi: true },
-  { src: '/slides/slide-02.webp', alt: 'AI-generated three-quarter studio portrait of Umar Iqbal', isAi: true },
-  { src: '/slides/slide-03.webp', alt: 'AI-generated studio portrait of Umar Iqbal with arms crossed', isAi: true },
-  { src: '/slides/slide-04.webp', alt: 'AI-generated studio portrait of Umar Iqbal seated on a wooden chair', isAi: true },
-  { src: '/slides/slide-05.webp', alt: 'AI-generated studio portrait of Umar Iqbal working on a laptop', isAi: true },
-  { src: '/slides/slide-06.webp', alt: 'AI-generated studio portrait of Umar Iqbal thinking with hand on chin', isAi: true },
-  { src: '/slides/slide-07.webp', alt: 'AI-generated studio portrait of Umar Iqbal explaining with a hand gesture', isAi: true },
-  { src: '/slides/slide-08.webp', alt: 'AI-generated studio portrait of Umar Iqbal writing in a notebook', isAi: true },
-  { src: '/slides/slide-09.webp', alt: 'AI-generated studio portrait of Umar Iqbal standing relaxed', isAi: true },
-  { src: '/slides/slide-10.webp', alt: 'AI-generated studio portrait of Umar Iqbal with a candid smile', isAi: true },
+  { src: '/slides/slide-01.webp', alt: 'Front-facing studio portrait of Umar Iqbal in a dark navy sweater', isAi: true },
+  { src: '/slides/slide-02.webp', alt: 'Three-quarter studio portrait of Umar Iqbal', isAi: true },
+  { src: '/slides/slide-03.webp', alt: 'Studio portrait of Umar Iqbal with arms crossed', isAi: true },
+  { src: '/slides/slide-04.webp', alt: 'Studio portrait of Umar Iqbal seated on a wooden chair', isAi: true },
+  { src: '/slides/slide-05.webp', alt: 'Studio portrait of Umar Iqbal working on a laptop', isAi: true },
+  { src: '/slides/slide-06.webp', alt: 'Studio portrait of Umar Iqbal thinking with hand on chin', isAi: true },
+  { src: '/slides/slide-07.webp', alt: 'Studio portrait of Umar Iqbal explaining with a hand gesture', isAi: true },
+  { src: '/slides/slide-08.webp', alt: 'Studio portrait of Umar Iqbal writing in a notebook', isAi: true },
+  { src: '/slides/slide-09.webp', alt: 'Studio portrait of Umar Iqbal standing relaxed', isAi: true },
+  { src: '/slides/slide-10.webp', alt: 'Studio portrait of Umar Iqbal with a candid smile', isAi: true },
 ];
 
 export const Hero: React.FC = () => {
@@ -271,14 +265,6 @@ export const Hero: React.FC = () => {
                 );
               })}
 
-            </div>
-
-            <div className="mt-2 h-6">
-              {activeSlide.isAi && (
-                <p className="font-display text-[14px] text-slate">
-                  AI-generated portrait
-                </p>
-              )}
             </div>
           </div>
         </div>

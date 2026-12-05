@@ -8,25 +8,6 @@ import { CredentialItem } from '@content/types';
 import { ToolMarquee } from './ToolMarquee';
 import { InteractiveFooter } from './footer/InteractiveFooter';
 
-const WORK_PRINCIPLES = [
-  {
-    title: 'Measure first',
-    detail: 'Every model ships with its baseline, dataset split, and failure mode visible on screen.',
-  },
-  {
-    title: 'Local by default',
-    detail: 'Prefer on-device inference (Whisper, Ollama, int8 CTranslate2) over unnecessary cloud round trips.',
-  },
-  {
-    title: 'End-to-end delivery',
-    detail: 'Pair the training notebook with the desktop app, API, or web interface needed to actually use it.',
-  },
-  {
-    title: 'Currently',
-    detail: 'B.Tech CSE (Data Science and Big Data Analytics) at IILM University, open to applied ML research and engineering roles.',
-  },
-];
-
 const ISSUER_ORDER = [
   'HarvardX',
   'Google Cloud',
@@ -127,28 +108,6 @@ export const AboutAndContact: React.FC = () => {
                 {siteMeta.toolsNarrative}
               </p>
               <ToolMarquee />
-            </div>
-
-            {/* How I work */}
-            <div className="mt-8 border-t border-ink/12 pt-6">
-              <h3 className="font-display text-[20px] font-bold text-ink">
-                How I work
-              </h3>
-              <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
-                {WORK_PRINCIPLES.map((item) => (
-                  <div
-                    key={item.title}
-                    className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12 sm:gap-4"
-                  >
-                    <dt className="font-display text-[15px] font-semibold text-ink sm:col-span-4">
-                      {item.title}
-                    </dt>
-                    <dd className="text-[15px] leading-relaxed text-slate sm:col-span-8">
-                      {item.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
 
