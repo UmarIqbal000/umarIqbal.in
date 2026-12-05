@@ -272,14 +272,18 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
             </p>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 hidden lg:block">
             <dl className="space-y-4 border-t border-clipInk/15 pt-5">
-              {stage.facts.map((fact) => (
+              {stage.facts.map((fact, idx) => (
                 <div key={fact.label}>
-                  <dt className="font-display text-[22px] font-bold leading-tight text-clipInk">
+                  <dt
+                    className={`font-display font-bold leading-tight text-clipInk ${
+                      idx === 0 ? 'text-[28px] sm:text-[32px]' : 'text-[18px]'
+                    }`}
+                  >
                     {fact.value}
                   </dt>
-                  <dd className="text-[14px] text-clipInk/80">{fact.label}</dd>
+                  <dd className="text-[15px] text-clipInk/80">{fact.label}</dd>
                 </div>
               ))}
             </dl>
@@ -301,13 +305,56 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="inline-flex min-h-[44px] items-center font-display text-[15px] font-semibold text-clipInk underline decoration-clipInk/35 underline-offset-4"
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-clipInk/25 bg-white px-5 font-display text-[15px] font-semibold text-clipInk transition-colors hover:border-clipInk/60"
                   >
                     {link.label}
                   </Link>
                 )
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Mobile Facts + Links (below demo on phones) */}
+        <div className="order-3 lg:hidden">
+          <dl className="grid grid-cols-1 gap-4 border-t border-clipInk/15 pt-5 sm:grid-cols-3">
+            {stage.facts.map((fact, idx) => (
+              <div key={fact.label}>
+                <dt
+                  className={`font-display font-bold leading-tight text-clipInk ${
+                    idx === 0 ? 'text-[28px]' : 'text-[18px]'
+                  }`}
+                >
+                  {fact.value}
+                </dt>
+                <dd className="text-[15px] text-clipInk/80">{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            {stage.links.map((link) =>
+              link.external ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-display text-[15px] font-semibold text-clipMoss hover:underline"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-clipInk/25 bg-white px-5 font-display text-[15px] font-semibold text-clipInk transition-colors hover:border-clipInk/60"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
       </div>

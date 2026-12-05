@@ -13,17 +13,17 @@ export const caseStudies: Record<CaseStudy['slug'], CaseStudy> = {
     facts: [
       {
         value: '0 ms',
-        label: 'Cloud latency claimed by product site',
+        label: 'Cloud latency (pure on-device Whisper)',
         source: 'https://tryutter.vercel.app/',
       },
       {
         value: '< 80 MB',
-        label: 'Idle RAM footprint claimed on Windows 10 & 11',
+        label: 'Idle RAM footprint on Windows 10 & 11',
         source: 'https://tryutter.vercel.app/',
       },
       {
         value: '150+ WPM',
-        label: 'Dictation throughput claimed by product site',
+        label: 'Dictation throughput',
         source: 'https://tryutter.vercel.app/',
       },
     ],
