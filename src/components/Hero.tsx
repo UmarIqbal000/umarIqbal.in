@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { siteMeta } from '@content/site';
 
 const CYCLING_WORDS = ['ordinary', 'everyday', 'modest', 'affordable', 'low-end', '8 GB'] as const;
@@ -45,7 +45,6 @@ export const Hero: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [hoverOrFocusPaused, setHoverOrFocusPaused] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
   const preloadedRef = useRef<Set<string>>(new Set());
   const cycleDoneRef = useRef(false);
 
@@ -156,7 +155,7 @@ export const Hero: React.FC = () => {
   }, [nextInfo.next]);
 
   // Auto-advance slideshow
-  const isSlideshowPaused = reducedMotion || tabHidden || hoverOrFocusPaused || userPaused;
+  const isSlideshowPaused = reducedMotion || tabHidden || hoverOrFocusPaused;
 
   useEffect(() => {
     if (isSlideshowPaused) return;
@@ -274,24 +273,12 @@ export const Hero: React.FC = () => {
 
             </div>
 
-            <div className="mt-2 flex min-h-[44px] items-center justify-between gap-2">
-              <p className="font-display text-[14px] text-slate">
-                {activeSlide.isAi ? 'AI-generated portrait' : '\u00A0'}
-              </p>
-              <button
-                type="button"
-                onClick={() => setUserPaused((p) => !p)}
-                aria-pressed={userPaused}
-                aria-label={userPaused ? 'Play portrait slideshow' : 'Pause portrait slideshow'}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-white px-3.5 font-display text-[14px] font-medium text-ink transition-colors hover:border-ink/35"
-              >
-                {userPaused ? (
-                  <Play size={14} aria-hidden="true" />
-                ) : (
-                  <Pause size={14} aria-hidden="true" />
-                )}
-                <span>{userPaused ? 'Play' : 'Pause'}</span>
-              </button>
+            <div className="mt-2 h-6">
+              {activeSlide.isAi && (
+                <p className="font-display text-[14px] text-slate">
+                  AI-generated portrait
+                </p>
+              )}
             </div>
           </div>
         </div>

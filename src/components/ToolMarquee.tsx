@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
 
 interface ToolItem {
   name: string;
@@ -59,7 +58,6 @@ const ToolBadge: React.FC<{ item: ToolItem }> = ({ item }) => (
 export const ToolMarquee: React.FC = () => {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,54 +74,33 @@ export const ToolMarquee: React.FC = () => {
     };
   }, []);
 
-  const isPaused = tabHidden || userPaused;
-
   return (
     <div aria-label="Tools and technologies" className="mt-5 w-full max-w-full overflow-hidden">
-      <div className="flex items-center justify-between gap-3 border-y border-ink/10 py-2.5">
-        <div className="min-w-0 flex-1 overflow-hidden select-none">
-          {reducedMotion ? (
-            <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5">
-              {TOOLS.map((tool) => (
-                <ToolBadge key={tool.name} item={tool} />
-              ))}
-            </div>
-          ) : (
-            <div className="marquee-mask overflow-hidden">
-              <div
-                className="animate-tool-marquee flex w-max"
-                style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
-              >
-                <div className="flex items-center">
-                  {TOOLS.map((tool) => (
-                    <ToolBadge key={`a-${tool.name}`} item={tool} />
-                  ))}
-                </div>
-                <div aria-hidden="true" className="flex items-center">
-                  {TOOLS.map((tool) => (
-                    <ToolBadge key={`b-${tool.name}`} item={tool} />
-                  ))}
-                </div>
+      <div className="pointer-events-none select-none overflow-hidden border-y border-ink/10 py-2.5">
+        {reducedMotion ? (
+          <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5">
+            {TOOLS.map((tool) => (
+              <ToolBadge key={tool.name} item={tool} />
+            ))}
+          </div>
+        ) : (
+          <div className="marquee-mask overflow-hidden">
+            <div
+              className="animate-tool-marquee flex w-max"
+              style={{ animationPlayState: tabHidden ? 'paused' : 'running' }}
+            >
+              <div className="flex items-center">
+                {TOOLS.map((tool) => (
+                  <ToolBadge key={`a-${tool.name}`} item={tool} />
+                ))}
+              </div>
+              <div aria-hidden="true" className="flex items-center">
+                {TOOLS.map((tool) => (
+                  <ToolBadge key={`b-${tool.name}`} item={tool} />
+                ))}
               </div>
             </div>
-          )}
-        </div>
-
-        {!reducedMotion && (
-          <button
-            type="button"
-            onClick={() => setUserPaused((p) => !p)}
-            aria-pressed={userPaused}
-            aria-label={userPaused ? 'Play tools marquee' : 'Pause tools marquee'}
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-white px-3 font-display text-[14px] font-medium text-ink transition-colors hover:border-ink/35"
-          >
-            {userPaused ? (
-              <Play size={14} aria-hidden="true" />
-            ) : (
-              <Pause size={14} aria-hidden="true" />
-            )}
-            <span className="sr-only sm:not-sr-only">{userPaused ? 'Play' : 'Pause'}</span>
-          </button>
+          </div>
         )}
       </div>
     </div>
