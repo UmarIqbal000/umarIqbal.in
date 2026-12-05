@@ -14,6 +14,7 @@ export const UncertaCatStage: React.FC<{ stage: StageData }> = ({ stage }) => {
 
   return (
     <article
+      id="stage-uncertacat"
       aria-labelledby="stage-uncertacat-title"
       className="rounded-[24px] border border-ink/10 bg-white p-6 sm:p-10"
     >

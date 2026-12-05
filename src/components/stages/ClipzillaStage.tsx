@@ -59,6 +59,7 @@ export const ClipzillaStage: React.FC<{ stage: StageData }> = ({ stage }) => {
 
   return (
     <article
+      id="stage-clipzilla"
       ref={stageRef}
       aria-labelledby="stage-clipzilla-title"
       className="rounded-[24px] border border-clipInk/15 bg-clipPaper p-6 text-clipInk sm:p-10"

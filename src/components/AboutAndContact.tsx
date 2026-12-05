@@ -5,6 +5,7 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { credentialsList } from '@content/index-items';
 import { siteMeta } from '@content/site';
 import { CredentialItem } from '@content/types';
+import { ToolMarquee } from './ToolMarquee';
 import { InteractiveFooter } from './footer/InteractiveFooter';
 
 const WORK_PRINCIPLES = [
@@ -125,6 +126,7 @@ export const AboutAndContact: React.FC = () => {
               <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-slate">
                 {siteMeta.toolsNarrative}
               </p>
+              <ToolMarquee />
             </div>
 
             {/* How I work */}

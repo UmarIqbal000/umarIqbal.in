@@ -21,6 +21,7 @@ html {
 }
 
 section[id],
+article[id],
 footer[id] {
   scroll-margin-top: 72px;
 }

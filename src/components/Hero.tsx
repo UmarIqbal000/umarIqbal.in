@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { siteMeta } from '@content/site';
 
 const CYCLING_WORDS = ['ordinary', 'everyday', 'modest', 'affordable', 'low-end', '8 GB'] as const;
@@ -44,7 +45,9 @@ export const Hero: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [hoverOrFocusPaused, setHoverOrFocusPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const preloadedRef = useRef<Set<string>>(new Set());
+  const cycleDoneRef = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,10 +64,10 @@ export const Hero: React.FC = () => {
     };
   }, []);
 
-  // Type & delete cycling word effect
+  // Type & delete cycling word effect (cycles once, then rests on "ordinary")
   useEffect(() => {
-    if (reducedMotion || tabHidden) {
-      if (reducedMotion) {
+    if (reducedMotion || tabHidden || cycleDoneRef.current) {
+      if (reducedMotion || cycleDoneRef.current) {
         wordIdxRef.current = 0;
         setWordIdx(0);
         setDisplayedWord(CYCLING_WORDS[0]);
@@ -78,6 +81,7 @@ export const Hero: React.FC = () => {
     let charCount = CYCLING_WORDS[currentWordIdx].length;
     setDisplayedWord(CYCLING_WORDS[currentWordIdx]);
     let phase: 'hold' | 'deleting' | 'typing' = 'hold';
+    let returningToStart = false;
 
     const step = () => {
       if (cancelled) return;
@@ -85,7 +89,7 @@ export const Hero: React.FC = () => {
 
       if (phase === 'hold') {
         phase = 'deleting';
-        timer = window.setTimeout(step, 2000);
+        timer = window.setTimeout(step, 1600);
         return;
       }
 
@@ -93,13 +97,17 @@ export const Hero: React.FC = () => {
         if (charCount > 0) {
           charCount -= 1;
           setDisplayedWord(target.slice(0, charCount));
-          timer = window.setTimeout(step, 45);
+          timer = window.setTimeout(step, 40);
         } else {
-          currentWordIdx = (currentWordIdx + 1) % CYCLING_WORDS.length;
+          const nextIdx = (currentWordIdx + 1) % CYCLING_WORDS.length;
+          if (nextIdx === 0) {
+            returningToStart = true;
+          }
+          currentWordIdx = nextIdx;
           wordIdxRef.current = currentWordIdx;
           setWordIdx(currentWordIdx);
           phase = 'typing';
-          timer = window.setTimeout(step, 180);
+          timer = window.setTimeout(step, 160);
         }
         return;
       }
@@ -108,14 +116,16 @@ export const Hero: React.FC = () => {
       if (charCount < target.length) {
         charCount += 1;
         setDisplayedWord(target.slice(0, charCount));
-        timer = window.setTimeout(step, 70);
+        timer = window.setTimeout(step, 65);
+      } else if (returningToStart) {
+        cycleDoneRef.current = true;
       } else {
         phase = 'hold';
-        timer = window.setTimeout(step, 2000);
+        timer = window.setTimeout(step, 1600);
       }
     };
 
-    timer = window.setTimeout(step, 2000);
+    timer = window.setTimeout(step, 1600);
 
     return () => {
       cancelled = true;
@@ -146,7 +156,7 @@ export const Hero: React.FC = () => {
   }, [nextInfo.next]);
 
   // Auto-advance slideshow
-  const isSlideshowPaused = reducedMotion || tabHidden || hoverOrFocusPaused;
+  const isSlideshowPaused = reducedMotion || tabHidden || hoverOrFocusPaused || userPaused;
 
   useEffect(() => {
     if (isSlideshowPaused) return;
@@ -165,28 +175,34 @@ export const Hero: React.FC = () => {
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left 8 Columns */}
         <div className="lg:col-span-8">
-          <h1 className="font-display text-[clamp(36px,5.1vw,80px)] font-bold leading-[1.02] tracking-[-0.03em] text-ink">
+          <h1 className="font-display text-[clamp(36px,4.3vw,62px)] font-bold leading-[1.04] tracking-[-0.03em] text-ink">
             <span className="sr-only">{siteMeta.hero.finalSentence}</span>
             <span aria-hidden="true">
-              I build AI that runs on{' '}
-              <span className="inline-grid align-baseline text-cobalt">
-                <span className="invisible col-start-1 row-start-1 select-none whitespace-nowrap pr-[0.14em]">
-                  {LONGEST_WORD}
-                </span>
-                <span className="col-start-1 row-start-1 whitespace-nowrap">
-                  {displayedWord}
-                  <span className="ml-[0.06em] inline-block h-[0.76em] w-[0.08em] translate-y-[0.06em] bg-cobalt" />
-                </span>
+              <span className="lg:block">I build AI that runs on</span>{' '}
+              <span className="lg:block">
+                <span className="inline-grid align-baseline text-cobalt lg:inline">
+                  <span className="invisible col-start-1 row-start-1 select-none whitespace-nowrap pr-[0.14em] lg:hidden">
+                    {LONGEST_WORD}
+                  </span>
+                  <span className="col-start-1 row-start-1 whitespace-nowrap lg:inline">
+                    {displayedWord}
+                    <span className="ml-[0.06em] inline-block h-[0.76em] w-[0.08em] translate-y-[0.06em] bg-cobalt" />
+                  </span>
+                </span>{' '}
+                hardware,
               </span>{' '}
-              hardware, and I show the numbers.
+              <span className="lg:block">and I show the numbers.</span>
             </span>
           </h1>
 
-          <p className="mt-5 max-w-[60ch] text-[clamp(17px,1.15vw+14px,19px)] leading-relaxed text-slate">
+          <p className="mt-4 max-w-[60ch] text-[clamp(17px,1.15vw+14px,19px)] leading-relaxed text-slate">
             {siteMeta.hero.contextLine}
           </p>
+          <p className="mt-1.5 max-w-[60ch] font-display text-[15px] font-medium text-ink">
+            Open to applied ML research and engineering roles.
+          </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
               href="#work"
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-cobalt px-7 font-display text-[15px] font-semibold text-white transition-transform duration-150 hover:opacity-95 active:scale-[0.98]"
@@ -198,6 +214,15 @@ export const Hero: React.FC = () => {
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-ink/20 bg-white px-6 font-display text-[15px] font-medium text-ink transition-colors duration-150 hover:border-ink/40"
             >
               Email me
+            </a>
+            <a
+              href={siteMeta.socials[0].href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1 px-2 font-display text-[15px] font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:text-cobalt hover:decoration-cobalt"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -216,7 +241,7 @@ export const Hero: React.FC = () => {
             className="mx-auto max-w-[400px] lg:max-w-none"
           >
             <div
-              className={`relative aspect-[4/5] w-full overflow-hidden rounded-[24px] border transition-[background-color,border-color] duration-700 ${
+              className={`relative aspect-[4/3] max-h-[320px] w-full overflow-hidden rounded-[24px] border transition-[background-color,border-color] duration-700 sm:aspect-[4/5] sm:max-h-none ${
                 activeSlide.isAi
                   ? 'border-transparent bg-mist'
                   : 'border-ink/10 bg-white'
@@ -239,7 +264,9 @@ export const Hero: React.FC = () => {
                     fetchPriority={idx === 0 ? 'high' : 'auto'}
                     aria-hidden={!isActive}
                     className={`absolute inset-0 h-full w-full transition-all duration-700 ease-out ${
-                      slide.isAi ? 'object-contain' : 'object-cover object-[50%_22%]'
+                      slide.isAi
+                        ? 'object-cover object-[50%_20%] sm:object-contain'
+                        : 'object-cover object-[50%_22%]'
                     } ${isActive ? 'scale-100 opacity-100' : 'scale-[1.015] opacity-0 pointer-events-none'}`}
                   />
                 );
@@ -247,7 +274,25 @@ export const Hero: React.FC = () => {
 
             </div>
 
-            <div className="mt-2 h-6" />
+            <div className="mt-2 flex min-h-[44px] items-center justify-between gap-2">
+              <p className="font-display text-[14px] text-slate">
+                {activeSlide.isAi ? 'AI-generated portrait' : '\u00A0'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-pressed={userPaused}
+                aria-label={userPaused ? 'Play portrait slideshow' : 'Pause portrait slideshow'}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-white px-3.5 font-display text-[14px] font-medium text-ink transition-colors hover:border-ink/35"
+              >
+                {userPaused ? (
+                  <Play size={14} aria-hidden="true" />
+                ) : (
+                  <Pause size={14} aria-hidden="true" />
+                )}
+                <span>{userPaused ? 'Play' : 'Pause'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
