@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { CharacterId } from '@content/footer-script';
 import { siteMeta } from '@content/site';
+import { AmbientGradient } from '@/components/AmbientGradient';
 import { PixelCharacterSvg } from './PixelCharacters';
 import { useFooterStage } from './useFooterStage';
 
@@ -42,8 +43,9 @@ export const InteractiveFooter: React.FC = () => {
     <footer
       ref={footerRef}
       id="contact"
-      className="relative overflow-x-clip rounded-t-[24px] border-t border-ink/12 bg-white py-14 sm:rounded-t-[32px] sm:py-24"
+      className="relative isolate overflow-hidden rounded-t-[24px] border-t border-ink/12 bg-white py-14 sm:rounded-t-[32px] sm:py-24"
     >
+      <AmbientGradient variant="footer" className="absolute inset-0 -z-10" />
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8">
         <div>
           <h2 className="relative z-20 max-w-[18ch] font-display text-[clamp(32px,4.5vw,64px)] font-bold leading-[1.02] tracking-[-0.025em] text-ink">

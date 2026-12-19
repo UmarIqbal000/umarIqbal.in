@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { caseStudies } from '@content/case-studies';
 import { CaseStudy } from '@content/types';
 import { siteMeta } from '@content/site';
+import { AmbientGradient } from '@/components/AmbientGradient';
 
 const SLUGS: CaseStudy['slug'][] = ['utter', 'clipzilla', 'uncertacat', 'carbon'];
 
@@ -51,7 +52,12 @@ export default async function CaseStudyPage({
   const nextStudy = caseStudies[nextSlug];
 
   return (
-    <main id="main" className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-20">
+    <main id="main" className="relative isolate overflow-x-clip">
+      <AmbientGradient
+        variant="header"
+        className="absolute inset-x-0 top-0 h-[440px] -z-10"
+      />
+      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-20">
       <Link
         href="/#work"
         className="inline-flex min-h-[44px] items-center gap-2 font-display text-[15px] font-semibold text-slate hover:text-ink"
@@ -239,6 +245,7 @@ export default async function CaseStudyPage({
           />
         </Link>
       </footer>
+      </div>
     </main>
   );
 }

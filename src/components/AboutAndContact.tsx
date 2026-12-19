@@ -148,7 +148,7 @@ export const AboutAndContact: React.FC = () => {
                   ref={openModalBtnRef}
                   type="button"
                   onClick={() => setCertModalOpen(true)}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-ink/20 bg-mist px-5 font-display text-[15px] font-semibold text-ink transition-colors hover:border-ink/40"
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-ink/20 bg-[var(--surface-inset)] px-5 font-display text-[15px] font-semibold text-ink transition-colors hover:border-ink/40"
                 >
                   All certificates ({credentialsList.length})
                 </button>
@@ -200,11 +200,11 @@ export const AboutAndContact: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setZoomedCert(null)}
-                  className="mb-4 inline-flex min-h-[40px] items-center rounded-full border border-ink/20 bg-mist px-4 font-display text-[14px] font-semibold text-ink hover:border-ink/40"
+                  className="mb-4 inline-flex min-h-[40px] items-center rounded-full border border-ink/20 bg-[var(--surface-inset)] px-4 font-display text-[14px] font-semibold text-ink hover:border-ink/40"
                 >
                   Back to all certificates
                 </button>
-                <div className="overflow-hidden rounded-2xl border border-ink/15 bg-mist/40">
+                <div className="overflow-hidden rounded-2xl border border-ink/15 bg-[var(--surface-inset)]/55">
                   <img
                     src={zoomedCert.image}
                     alt={zoomedCert.title}
@@ -241,7 +241,7 @@ export const AboutAndContact: React.FC = () => {
                       {items.map((c) => (
                         <article
                           key={c.title}
-                          className="flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-mist/40 p-4"
+                          className="flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-[var(--surface-inset)]/55 p-4"
                         >
                           <div>
                             {c.image && (

@@ -72,7 +72,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-mist text-ink antialiased">
+      <body className="min-h-screen bg-[var(--canvas)] text-ink antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

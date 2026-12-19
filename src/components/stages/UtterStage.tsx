@@ -207,7 +207,7 @@ export const UtterStage: React.FC<{ stage: StageData }> = ({ stage }) => {
 
         {/* Interactive Simulation Column (8 cols) */}
         <div className="order-2 lg:col-span-8">
-          <div className="flex h-full flex-col justify-between rounded-[20px] border border-ink/12 bg-mist/60 p-4 sm:p-6">
+          <div className="flex h-full flex-col justify-between rounded-[20px] border border-ink/12 bg-[var(--surface-inset)]/70 p-4 sm:p-6">
             {/* Window Switcher + Simulation Label */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
               <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Target Windows app">

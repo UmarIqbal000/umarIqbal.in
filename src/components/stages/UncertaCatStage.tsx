@@ -28,7 +28,7 @@ export const UncertaCatStage: React.FC<{ stage: StageData }> = ({ stage }) => {
             >
               {stage.name}
             </h3>
-            <span className="rounded-full border border-ink/15 bg-mist px-3 py-1 font-display text-[14px] font-medium text-ink">
+            <span className="rounded-full border border-ink/15 bg-[var(--surface-inset)] px-3 py-1 font-display text-[14px] font-medium text-ink">
               Research demo. Not a medical device.
             </span>
           </div>
@@ -41,7 +41,7 @@ export const UncertaCatStage: React.FC<{ stage: StageData }> = ({ stage }) => {
         <div
           role="group"
           aria-label="Domain adaptation state"
-          className="inline-flex self-start rounded-full border border-ink/15 bg-mist p-1"
+          className="inline-flex self-start rounded-full border border-ink/15 bg-[var(--surface-inset)] p-1"
         >
           <button
             type="button"
@@ -70,7 +70,7 @@ export const UncertaCatStage: React.FC<{ stage: StageData }> = ({ stage }) => {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Sensitivity & Specificity Trade-off Chart (7 cols) */}
         <div className="lg:col-span-7">
-          <div className="rounded-[20px] border border-ink/10 bg-mist/55 p-5 sm:p-6">
+          <div className="rounded-[20px] border border-ink/10 bg-[var(--surface-inset)]/65 p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-display text-[16px] font-semibold text-ink">
                 Target-hospital external holdout (869 RFMiD scans)

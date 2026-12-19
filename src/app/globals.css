@@ -7,15 +7,25 @@
 
 :root {
   --mist: #E9EEF3;
+  --canvas: #F6F2EC;
+  --surface-card: #FFFFFF;
+  --surface-inset: #EFEAE2;
   --white: #FFFFFF;
   --ink: #0D1B2A;
   --slate: #465568;
   --cobalt: #1D3FD8;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Grainy mesh aura palette */
+  --aura-peach: rgba(216, 164, 136, 0.62);
+  --aura-rose: rgba(207, 135, 130, 0.50);
+  --aura-taupe: rgba(125, 105, 96, 0.24);
+  --aura-sky: rgba(146, 198, 231, 0.64);
+  --grain-opacity: 0.22;
 }
 
 html {
-  background-color: var(--mist);
+  background-color: var(--canvas);
   color: var(--ink);
   scroll-behavior: smooth;
 }
@@ -27,7 +37,7 @@ footer[id] {
 }
 
 body {
-  background-color: var(--mist);
+  background-color: var(--canvas);
   color: var(--ink);
   font-family: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   font-size: clamp(17px, 1.1vw + 14px, 19px);
@@ -35,6 +45,56 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grainy mesh aura utilities (pure CSS + inline SVG turbulence, zero blur filter) */
+.grainy-aura {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(ellipse 46% 78% at 34% 18%, var(--aura-peach) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 72% at 52% 84%, var(--aura-rose) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 56% at 24% 88%, var(--aura-taupe) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 76% at 78% 66%, var(--aura-sky) 0%, transparent 72%);
+}
+
+.grainy-aura-hero {
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 44% 80% at 40% 14%, rgba(216, 164, 136, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 72% at 56% 86%, rgba(207, 135, 130, 0.44) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 54% at 28% 92%, rgba(125, 105, 96, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 80% at 80% 62%, rgba(146, 198, 231, 0.58) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 66%, transparent 100%);
+}
+
+.grainy-aura-footer {
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 46% 82% at 28% 20%, rgba(216, 164, 136, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 74% at 54% 92%, rgba(207, 135, 130, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 80% at 82% 74%, rgba(146, 198, 231, 0.38) 0%, transparent 72%);
+}
+
+.grainy-aura-header {
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 44% 90% at 32% 0%, rgba(216, 164, 136, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 86% at 56% 42%, rgba(207, 135, 130, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 90% at 80% 24%, rgba(146, 198, 231, 0.44) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+}
+
+.grain-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
 
 h1, h2, h3, h4, nav, button, .font-display {

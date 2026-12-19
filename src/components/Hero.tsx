@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { siteMeta } from '@content/site';
+import { AmbientGradient } from './AmbientGradient';
 
 const CYCLING_WORDS = ['ordinary', 'everyday', 'modest', 'affordable', 'low-end', '8 GB'] as const;
 const LONGEST_WORD = 'affordable';
@@ -164,7 +165,12 @@ export const Hero: React.FC = () => {
   const activeSlide = SLIDES[slideIdx];
 
   return (
-    <section className="mx-auto max-w-[1280px] px-5 pt-6 pb-8 sm:px-8 sm:pt-10 sm:pb-10">
+    <section className="relative isolate overflow-x-clip">
+      <AmbientGradient
+        variant="hero"
+        className="absolute inset-x-0 -top-24 -bottom-16 -z-10"
+      />
+      <div className="mx-auto max-w-[1280px] px-5 pt-6 pb-8 sm:px-8 sm:pt-10 sm:pb-10">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left 8 Columns */}
         <div className="lg:col-span-8">
@@ -236,7 +242,7 @@ export const Hero: React.FC = () => {
             <div
               className={`relative aspect-[4/3] max-h-[320px] w-full overflow-hidden rounded-[24px] border transition-[background-color,border-color] duration-700 sm:aspect-[4/5] sm:max-h-none ${
                 activeSlide.isAi
-                  ? 'border-transparent bg-mist'
+                  ? 'border-ink/10 bg-white/55 backdrop-blur-sm'
                   : 'border-ink/10 bg-white'
               }`}
             >
@@ -268,6 +274,7 @@ export const Hero: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

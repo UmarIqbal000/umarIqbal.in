@@ -91,7 +91,7 @@ export const CarbonStage: React.FC<{ stage: StageData }> = ({ stage }) => {
 
         {/* Right 7 Columns: Paired B1 vs P4 Simulation Chart */}
         <div className="order-2 lg:col-span-7">
-          <div className="rounded-[20px] border border-ink/12 bg-mist/60 p-5 sm:p-6">
+          <div className="rounded-[20px] border border-ink/12 bg-[var(--surface-inset)]/70 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
               <p className="font-display text-[15px] font-semibold text-ink">
                 {horizon.label}
@@ -135,7 +135,7 @@ export const CarbonStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                       aria-valuenow={Math.round(b1OpPct)}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-mist"
+                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]"
                     >
                       <div
                         className="h-full rounded-full bg-ink/70 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -157,7 +157,7 @@ export const CarbonStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                       aria-valuenow={Math.round(p4OpPct)}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-mist"
+                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]"
                     >
                       <div
                         className="h-full rounded-full bg-cobalt transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -187,7 +187,7 @@ export const CarbonStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                       aria-valuenow={Math.round(b1TotPct)}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-mist"
+                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]"
                     >
                       <div
                         className="h-full rounded-full bg-ink/70 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -209,7 +209,7 @@ export const CarbonStage: React.FC<{ stage: StageData }> = ({ stage }) => {
                       aria-valuenow={Math.round(p4TotPct)}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-mist"
+                      className="mt-1 h-4 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]"
                     >
                       <div
                         className="h-full rounded-full bg-cobalt transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"

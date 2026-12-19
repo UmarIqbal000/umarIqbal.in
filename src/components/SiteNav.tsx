@@ -101,7 +101,7 @@ export const SiteNav: React.FC = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b border-ink/10 bg-mist/95 backdrop-blur-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`sticky top-0 z-50 border-b border-ink/10 bg-ivory/80 backdrop-blur-md transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           hidden ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
@@ -159,7 +159,7 @@ export const SiteNav: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-mist p-6 md:hidden"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[var(--canvas)] p-6 md:hidden"
         >
           <div className="flex items-center justify-between">
             <span className="font-display text-[17px] font-semibold text-ink">

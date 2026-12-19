@@ -9,6 +9,12 @@ export default {
     extend: {
       colors: {
         mist: '#E9EEF3',
+        canvas: 'var(--canvas)',
+        ivory: '#F6F2EC',
+        auraPeach: '#D8A488',
+        auraRose: '#CF8782',
+        auraSky: '#92C6E7',
+        auraTaupe: '#7D6960',
         white: '#FFFFFF',
         ink: '#0D1B2A',
         slate: '#465568',
